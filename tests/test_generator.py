@@ -402,6 +402,31 @@ class GeneratorTests(unittest.TestCase):
             if project != self.root / "grok/web-dev/project":
                 self.assertEqual(hashes(project), previous)
 
+    def test_output_ancestor_files_fail_before_any_writes(self):
+        for name in ("codex", "codex/web-dev", "codex/web-dev/project", "codex/web-dev/project/.codex"):
+            blocker = self.root / name
+            blocker.parent.mkdir(parents=True, exist_ok=True)
+            blocker.write_text("preserve unmanaged file")
+            before = hashes(self.root)
+            for options in ({}, {"check": True}, {"dry_run": True}, {"force": True}):
+                with self.subTest(path=name, options=options):
+                    with self.assertRaisesRegex(generator.PackError, "Expected directory"):
+                        self.generate(**options)
+                    self.assertEqual(hashes(self.root), before)
+            blocker.unlink()
+
+    def test_output_ancestor_conflict_preserves_existing_packs(self):
+        self.generate()
+        source = self.root / "global-agents/project-manager/instructions.md"
+        source.write_text(source.read_text() + "\nChanged source.\n")
+        blocker = self.root / "grok/web-dev/project/.grok"
+        shutil.rmtree(blocker)
+        blocker.write_text("preserve unmanaged file")
+        before = hashes(self.root)
+        with self.assertRaisesRegex(generator.PackError, "Expected directory"):
+            self.generate()
+        self.assertEqual(hashes(self.root), before)
+
     @unittest.skipUnless(shutil.which("git"), "Git unavailable")
     def test_generated_output_is_ignored_but_sources_are_not(self):
         subprocess.run(["git", "init", "-q", str(self.root)], check=True)

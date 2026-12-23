@@ -35,10 +35,16 @@ def checked_path(root, name):
         raise InstallError(f"Unsafe project path: {name!r}")
     path = root
     for part in relative.parts:
+        if path.exists() and not path.is_dir():
+            raise InstallError(f"Expected directory, found file: {path}")
         path /= part
         if path.is_symlink():
             raise InstallError(f"Refusing to install through a symlink: {path}")
     return path
+
+
+def pending_path(project, cli, name):
+    return checked_path(project, f".agent-team/public-skill-installs/{cli}/{name}.pending.json")
 
 
 def load_manifest(project):
@@ -98,6 +104,15 @@ def run(project, mode="list", only=None, yes=False):
     missing = []
     for item in items:
         target = checked_path(project, f"{SKILL_ROOTS[cli]}/{item['name']}")
+        pending = pending_path(project, cli, item["name"])
+        if pending.exists() and not pending.is_file():
+            raise InstallError(f"Expected an installation record file: {pending}")
+        if pending.exists() and target.exists():
+            raise InstallError(
+                f"Unfinished installation for {item['name']}: inspect and move aside "
+                f"the partial skill folder {target}, then rerun --install. "
+                f"Installation record: {pending}"
+            )
         if target.exists():
             if not target.is_dir() or not (target / "SKILL.md").is_file():
                 raise InstallError(f"Existing incomplete/conflicting skill preserved: {target}")
@@ -130,6 +145,13 @@ def run(project, mode="list", only=None, yes=False):
         checked_path(project, f".agents/skills/{item['name']}")
     licenses = [(item, target, upstream_license(item)) for item, target in missing]
     for item, target, license_text in licenses:
+        # Keep this outside the installer's output so failures and interruptions
+        # cannot turn a partial SKILL.md into an apparently pre-existing skill.
+        pending = pending_path(project, cli, item["name"])
+        pending.parent.mkdir(parents=True, exist_ok=True)
+        pending.write_text(json.dumps({"cli": cli, "name": item["name"],
+                                       "source": item["source"], "revision": item["revision"]},
+                                      indent=2) + "\n", encoding="utf-8")
         print(f"Installing {item['name']} with skills@{SKILLS_VERSION} into {project}", flush=True)
         result = subprocess.run(command_for(npx, cli, item, yes), cwd=project)
         if result.returncode:
@@ -141,6 +163,7 @@ def run(project, mode="list", only=None, yes=False):
         if notice.exists() and notice.read_bytes() != license_text:
             raise InstallError(f"Existing upstream notice differs; preserved {notice}")
         notice.write_bytes(license_text)
+        pending.unlink()
         print(f"{item['name']}: installed; restart/reload the CLI and verify skill discovery")
     return 0
 

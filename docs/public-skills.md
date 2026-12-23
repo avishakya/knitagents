@@ -42,6 +42,17 @@ listing, checking and dry-run remain offline and do not need Node. Existing
 project-native skill folders are preserved and reported as present with source
 unverified; incomplete/conflicting folders produce an error instead of overwrite.
 
+Before starting an install, the helper writes a record under
+`.agent-team/public-skill-installs/<cli>/<skill>.pending.json`. It removes that
+record only after the installer succeeds, `SKILL.md` exists and the upstream
+license is retained. Failed or interrupted attempts keep the record. If a partial
+skill folder remains, subsequent commands report an unfinished installation;
+inspect and move that folder aside, then rerun `--install`. Review any canonical
+`.agents/skills/` copy and lockfile left by the upstream tool as well. An attempt
+that left no native skill folder can be retried directly. Pre-existing skills
+without an installation record remain preserved with their source unverified.
+Failures from older helper versions have no record and require manual inspection.
+
 The helper selects only the manifest's CLI and skill names, uses copy mode rather
 than symlinks, and runs inside the target project. The upstream tool may write its
 canonical `.agents/skills/` storage and skills-lock.json alongside the native copy.

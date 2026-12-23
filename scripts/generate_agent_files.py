@@ -52,6 +52,8 @@ def relative(value):
 def safe_path(base, name):
     result = base
     for part in relative(name).parts:
+        if result.exists() and not result.is_dir():
+            raise PackError(f"Expected directory, found file: {result}")
         result = result / part
         if result.is_symlink():
             raise PackError(f"Symlinks are not supported: {result}")

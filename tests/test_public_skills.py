@@ -83,6 +83,7 @@ class PublicSkillTests(unittest.TestCase):
                 with patch.object(installer.shutil, "which", side_effect=lambda name: name), patch.object(installer.subprocess, "run", side_effect=process), patch.object(installer, "upstream_license", return_value=b"Upstream license\n"):
                     self.assertEqual(self.run_helper(mode="install"), 0)
                 self.assertEqual((self.target() / "UPSTREAM-LICENSE").read_bytes(), b"Upstream license\n")
+                self.assertFalse(installer.pending_path(self.project, cli, self.item["name"]).exists())
                 self.assertEqual(commands[-1][1]["cwd"], self.project)
                 self.assertNotIn("shell", commands[-1][1])
                 self.assertEqual(self.run_helper(mode="check"), 0)
@@ -96,6 +97,51 @@ class PublicSkillTests(unittest.TestCase):
             process.assert_not_called()
             network.assert_not_called()
         self.assertEqual(skill.read_text(), "locally modified skill")
+
+    def test_partial_installs_cannot_be_mistaken_for_existing_skills(self):
+        for failure in ("exit", "interrupt", "notice"):
+            with self.subTest(failure=failure):
+                self.item["name"] = f"partial-{failure}"
+                self.save()
+
+                def process(command, **kwargs):
+                    if command[0] == "node":
+                        return subprocess.CompletedProcess(command, 0, stdout="v22.20.0")
+                    self.target().mkdir(parents=True)
+                    (self.target() / "SKILL.md").write_text("partial content")
+                    if failure == "interrupt":
+                        raise KeyboardInterrupt()
+                    if failure == "notice":
+                        (self.target() / "UPSTREAM-LICENSE").write_text("conflicting notice")
+                    return subprocess.CompletedProcess(command, 1 if failure == "exit" else 0)
+
+                with patch.object(installer.shutil, "which", side_effect=lambda name: name), patch.object(installer.subprocess, "run", side_effect=process), patch.object(installer, "upstream_license", return_value=b"license"):
+                    with self.assertRaises(KeyboardInterrupt if failure == "interrupt" else installer.InstallError):
+                        self.run_helper(mode="install")
+                self.assertTrue(installer.pending_path(self.project, self.manifest["cli"], self.item["name"]).is_file())
+                before = {p: p.read_bytes() for p in self.project.rglob("*") if p.is_file()}
+                for mode in ("list", "check", "dry-run", "install"):
+                    with patch.object(installer.subprocess, "run") as retry, patch.object(installer, "upstream_license") as network:
+                        with self.assertRaisesRegex(installer.InstallError, "Unfinished installation"):
+                            self.run_helper(mode=mode)
+                        retry.assert_not_called()
+                        network.assert_not_called()
+                    self.assertEqual({p: p.read_bytes() for p in self.project.rglob("*") if p.is_file()}, before)
+
+                # After the partial folder is moved aside, a retry can complete.
+                self.target().rename(self.project / f"saved-{failure}")
+                def success(command, **kwargs):
+                    if command[0] == "node":
+                        return subprocess.CompletedProcess(command, 0, stdout="v22.20.0")
+                    self.target().mkdir(parents=True)
+                    (self.target() / "SKILL.md").write_text("complete content")
+                    return subprocess.CompletedProcess(command, 0)
+
+                with patch.object(installer.shutil, "which", side_effect=lambda name: name), patch.object(installer.subprocess, "run", side_effect=success), patch.object(installer, "upstream_license", return_value=b"license"):
+                    self.assertEqual(self.run_helper(mode="install"), 0)
+                self.assertEqual((self.target() / "UPSTREAM-LICENSE").read_bytes(), b"license")
+                self.assertFalse(installer.pending_path(self.project, self.manifest["cli"], self.item["name"]).exists())
+                self.assertEqual(self.run_helper(mode="check"), 0)
 
     def test_incomplete_existing_skill_is_not_overwritten(self):
         self.target().mkdir(parents=True)
@@ -123,6 +169,8 @@ class PublicSkillTests(unittest.TestCase):
                 with patch.object(installer.shutil, "which", side_effect=lambda name: name), patch.object(installer.subprocess, "run", side_effect=process), patch.object(installer, "upstream_license", return_value=b"license"):
                     with self.assertRaises(installer.InstallError):
                         self.run_helper(mode="install")
+                self.assertTrue(installer.pending_path(self.project, self.manifest["cli"], self.item["name"]).is_file())
+                self.assertEqual(self.run_helper(mode="check"), 1)
 
     def test_invalid_sources_revisions_names_and_paths_are_rejected(self):
         for field, value in (("source", "owner/repo;echo"), ("revision", "main"), ("name", "../escape"), ("license_path", "../../LICENSE")):
