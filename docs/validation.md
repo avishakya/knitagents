@@ -98,3 +98,32 @@ instructions; this supersedes the earlier role-creation-only status above.
   directories. Both modified bundled skills passed the skill-creator validator.
   The pinned upstream SKILL.md uses skill-relative script paths and its root
   license was inspected; these observations are not an installation smoke test.
+
+## Agent skill refresh
+
+Executed on 2026-12-23 against the working tree following commit `77fb8be`,
+using Linux and Python 3.14.4.
+
+- Updated all 19 owned skills across 18 roles using skill-creator guidance:
+  more specific discovery descriptions, role-specific decision criteria and
+  evidence expectations, scoped handoffs and conditional reference usage.
+  Existing names, ownership, dependency metadata and invocation defaults remain.
+- All 19 skill folders passed skill-creator's `quick_validate.py`. This checks
+  authored format, not runtime compliance.
+- Automated suite: 50 cases, 49 passed and 1 Windows-only case skipped.
+- Regenerated all 12 packs; `--check` reports no pending changes. Compared 153
+  generated skill/resource copies with maintained sources and checked the
+  skill-relative Markdown reference links.
+- Claude Code 2.1.332's strict plugin validator returned success for the generated
+  web skill directory with an empty `contents` list. Checking an individual skill
+  directory instead produced a missing-plugin-manifest error. These invocations
+  do not establish that the updated skills were inspected by the native validator;
+  no new native-discovery or live cross-CLI behavior claim is made.
+- An independent agent exercised two isolated fixtures. Resume reconciliation
+  kept an in-review task and its authorized phase open when the worker claimed
+  completion but QA evidence was stale and documentation still differed. A
+  release assessment produced only a readiness report, identified missing license
+  artifacts and unsupported platform claims, and distinguished local checks from
+  unavailable hosted/platform evidence. No subsequent phase or external release
+  action occurred. Fixture paths substituted for generated role resources;
+  these checks do not establish native delegation or live CLI handoff behavior.

@@ -1,10 +1,25 @@
 ---
 name: "mobile-platform-delivery"
-description: "Deliver a mobile feature with lifecycle, permission and connectivity behavior considered."
+description: "Implement or fix a mobile feature when platform lifecycle, permissions, navigation, or connectivity affects its behavior."
 ---
 
 # Mobile Platform Delivery
 
-Confirm target platforms, supported versions and selected framework. Trace navigation and lifecycle transitions, including background/resume and relevant interruptions. Implement appropriate permission-denial, offline and error states.
+Confirm the selected framework, target platforms and supported versions from the
+project. Inspect the affected navigation, state and persistence patterns before
+implementation; preserve platform conventions and the agreed API contract.
 
-Run available build, test and simulator/device checks and name the actual platforms verified. Keep signing credentials out of source. Return unverified device/store behavior, API discrepancies and user-visible limitations to PM.
+Trace the relevant lifecycle transitions, such as background/resume, navigation
+away/back and process recreation when persistent state matters. Handle permission
+denial, connectivity loss and retry behavior for the assigned flow. Distinguish
+an unsent action from one whose remote outcome is unknown before retrying.
+
+Cover relevant keyboard, screen-reader and layout behavior. Keep platform-specific
+branches explicit rather than assuming a simulator result proves behavior on
+other operating systems or device classes. Do not introduce unrelated platform
+features merely because they are possible.
+
+Run available build, test and simulator/device checks, naming the actual OS,
+device/runtime and limitations. Return changes, API discrepancies, setup notes
+and unverified behavior for PM and QA. Keep signing credentials out of source;
+store submission and live distribution require applicable authorization.

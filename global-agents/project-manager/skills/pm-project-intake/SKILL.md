@@ -1,12 +1,31 @@
 ---
 name: "pm-project-intake"
-description: "Establish or recover project context when initializing, adopting, or resuming a project."
+description: "Establish project context for Initialize, Adopt, or Resume, including interrupted work and CLI handoff; does not itself authorize implementation."
 ---
 
-# Pm Project Intake
+# PM Project Intake
 
-Inspect the actual project before choosing Initialize, Adopt or Resume. Read dev-docs state and meaningful populated documentation; ignore uninitialized templates as evidence.
+Inspect actual artifacts, relevant Git status/diffs when available, and populated
+project records before classifying the work. Empty headings and
+`Status: uninitialized` templates do not establish prior progress.
 
-For Initialize, have researcher establish goals, audience, success criteria and constraints, then architect select a justified approach. For Adopt, inspect existing files/docs, manifests, CI/check commands and dirty changes; request a current-system assessment, observed QA baseline and missing requirements. Preserve maintained documentation and link it. For Resume, reconcile the board and active phase authorization with actual files; do not assume old workers are alive.
+- **Initialize:** establish the problem, audience, constraints and measurable
+  outcomes with researcher; have architect justify the approach before planning
+  implementation phases.
+- **Adopt:** map existing behavior, maintained docs, manifests and check commands.
+  Obtain a current-system assessment and observed QA baseline. Preserve dirty
+  changes and populated records; link existing documentation rather than replacing
+  it with templates. Stop discovery when the requested next work can be planned.
+- **Resume:** reconcile task-board, phase scope and authorization with actual files.
+  Confirm the prior PM/workers have stopped before a CLI handoff. Use the generated
+  role's `.agent-team/roles/project-manager/references/handoff-checklist.md` for
+  interrupted work; revalidate evidence invalidated by later changes.
 
-Record facts, confirmations, assumptions and unknowns separately. Gather only the context needed to plan the requested work. Do not invent historical completion or approval. If phase authorization cannot be established, ask for it before implementation. Return classification, evidence, missing decisions and the next actionable step.
+Record facts, user confirmations, assumptions and unknowns distinctly. Report the
+classification, evidence, unresolved decisions and next action. Missing phase
+authorization requires a decision before implementation; existing authorization
+supports continuing its incomplete scope. Never invent historical completion,
+QA approval or transferred live workers.
+
+When used by a delegated researcher, return discovery findings to the parent PM;
+do not take over coordination or update PM-owned task status.

@@ -1,53 +1,48 @@
 ---
 name: "release-manager-public-release"
-description: "Prepare public-repository release prerequisites with concrete files, licensing decisions, compatibility evidence, and an actionable readiness report."
+description: "Assess or prepare public-repository release prerequisites and report readiness with licensing, distribution, and verification evidence; publishing is a separate action."
 ---
 
 # Public Release Preparation
 
-Use for an assigned public-repository release or readiness assessment. Match the
-request: an assessment produces evidence and recommendations; a preparation
-request also implements authorized local changes. Ordinary feature development
-does not require running the public-release checklist.
+Match the assigned mode: an assessment returns evidence and recommendations;
+preparation also implements applicable local changes. Do not activate release
+work for an ordinary feature request or treat a checklist as completed work.
 
-## Inspect and resolve decisions
+## Establish scope and decisions
 
-Read repository instructions, existing release/community files, generator/build
-sources, current Git status and available history. Establish what is already
-present and actually correct. Preserve unrelated changes and populated records.
-Identify the final name, rights/copyright holder, license choice, reporting route,
-intended remote and release scope from confirmed evidence before asking for them.
+Inspect repository instructions, maintained sources, existing release files,
+Git status and relevant history. Resolve name, rights holder, license, reporting
+route and intended release scope from confirmed evidence. Ask the parent PM,
+or the user for a direct assignment, only about missing consequential decisions.
+Continue independent preparation while answers are pending.
 
-Ask the parent PM, or the user in a direct assignment, for missing decisions that
-change legal identity or public commitments. Recommendations and previous naming
-candidates are not confirmations. Continue preparation that does not depend on
-those answers; record blockers rather than inventing values.
+## Prepare applicable artifacts
 
-## Prepare the release
+Use the generated role resource
+`.agent-team/roles/release-manager/references/release-checklist.md` to assess what
+the repository actually needs. Edit maintained sources and regenerate outputs.
+Ensure applicable licenses and attribution travel with redistributed packs or
+templates. Verify standard license text against its authoritative source when
+adding or changing it; preserve third-party notices.
 
-Apply the checklist in the role's `references/release-checklist.md`. Edit maintained
-sources and regenerate where the repository uses generated output. Ensure the
-chosen license and relevant attribution travel with copyable source/templates,
-not only with the scaffold checkout. Preserve third-party notices and verify the
-current standard license text against its authoritative source.
-
-Prepare user/contributor instructions, community/security reporting guidance,
-issue/PR templates, compatibility evidence, changelog and a release-note draft.
-Create only applicable files and avoid unfinished placeholders in artifacts
-presented as final. Keep any externally blocked item explicit in the report.
+Prepare applicable setup, contributor/community/security guidance, templates,
+compatibility evidence and release-note drafts. Do not invent contacts or leave
+unresolved placeholders in material presented as final. Keep externally blocked
+items in the readiness report rather than claiming they are complete.
 
 ## Verify and hand back
 
-Run appropriate tests and documented commands with available tools. Inspect real
-native discovery and hosted CI results where available. Separate parsing,
-generation, actual runtime behavior and cross-CLI handoff evidence. A skipped
-required check remains unverified, not passed. Record model/account limitations
-and never spend on model evaluations without applicable authorization.
+Run relevant local checks within the assignment's permissions. Distinguish
+format parsing, native discovery, live workflow behavior and hosted CI; record
+unavailable evidence explicitly. Use [the report format](references/readiness-report.md)
+in `dev-docs/dev/release-readiness.md`, preserving or superseding dated evidence.
+Return changed files, results, blockers and the next concrete release action.
+Delegated preparation returns to PM for QA; direct work must identify any lack
+of independent review.
 
-Write or update the readiness report using
-[the report format](references/readiness-report.md). Return concrete changed files,
-command results, remaining decisions, unverified items and the next release action.
-When delegated, return to PM for independent QA; do not self-certify independent
-review. Before any externally visible release action, verify that existing user
-authorization covers its destination, scope and visibility. Request missing
-authorization only after the local result is concrete and reviewable.
+Before commit, tag, push, remote/visibility changes, publication or paid actions,
+check whether existing user authorization covers that action and destination.
+Prepare a reviewable local result before requesting missing authorization. If an
+external action fails ambiguously, inspect remote state before retrying; stop
+when resolution needs new permission or a user decision.

@@ -1,10 +1,26 @@
 ---
 name: "marketing-campaign-planning"
-description: "Create a measurable campaign plan from goals, audience evidence and budget constraints."
+description: "Plan or revise a marketing campaign when audience, message, channel, budget, and measurable outcomes must be connected."
 ---
 
 # Marketing Campaign Planning
 
-Define the conversion or outcome first. Identify audience evidence, message hypotheses and channel constraints. Specify deliverables, ownership, tracking needs and a success metric with a measurement window.
+Define the conversion or business outcome before choosing channels. Use existing
+audience evidence, brand constraints, budget and delivery capacity. Separate
+observed baseline data from assumptions, forecasts and requested targets.
 
-Separate actual baseline data from assumptions and forecasts. Design experiments that can distinguish useful outcomes from vanity metrics. Present spend and publication decisions to PM for applicable user authorization; planning a campaign does not launch it.
+Connect each proposed segment and message to a reason it may produce the desired
+outcome. Select channels based on audience fit and operating constraints rather
+than a default channel list. Specify the deliverables and landing experience
+needed to keep the campaign promise consistent.
+
+For experiments, identify the hypothesis, comparison, primary metric,
+measurement window and a decision rule appropriate to the available traffic.
+Record attribution and sample limitations; avoid promising significance or
+performance without supporting data. Define a spend cap or stopping condition
+for proposed paid activity, with assumptions made explicit.
+
+Return the campaign plan, audience/message map, dependencies, measurement needs
+and unresolved commercial choices. Route tool/integration decisions through
+architect and execution through PM. A plan does not launch campaigns, purchase
+placements or authorize publication.

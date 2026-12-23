@@ -1,10 +1,23 @@
 ---
 name: "analytics-measurement-plan"
-description: "Specify and validate outcome metrics, events and analysis assumptions."
+description: "Define outcome metrics and event contracts, or evaluate campaign/product data when measurement or attribution needs validation."
 ---
 
 # Analytics Measurement Plan
 
-Translate each outcome into a metric with numerator/denominator, source, window and relevant segmentation. Define events with trigger, properties and validation expectations; minimize personal data.
+Start with the decision the measurement should inform and the available data.
+For each outcome define the population, numerator/denominator, time window,
+source and useful segments. Distinguish a target or forecast from an observed
+baseline; document missing access rather than substituting plausible numbers.
 
-Inspect duplicate/missing events, attribution and sampling limits where evidence exists. Clearly separate correlation, experimental evidence and assumptions. Return a reproducible analysis or validation procedure and identify unavailable sources instead of fabricating results.
+Specify each needed event's trigger, properties, identity/deduplication rule and
+consent requirements. Reuse existing instrumentation where it answers the
+question. Minimize personal data and distinguish an instrumentation proposal
+from tracking actually enabled.
+
+For analysis, check missing/duplicate records, time zones, filtering and sample
+coverage before interpreting changes. State attribution assumptions; a before/after
+comparison alone does not establish causation. Report the query or reproducible
+method, observed results, limitations and what decision the evidence supports.
+Return event validation cases and instrumentation gaps for implementation/QA;
+do not enable tracking services or spend without applicable authorization.

@@ -1,10 +1,26 @@
 ---
 name: "architect-system-design"
-description: "Choose a justified technical or operational approach from requirements and existing constraints."
+description: "Design or revise technical or operational architecture when requirements, interfaces, or consequential tradeoffs need a documented decision."
 ---
 
 # Architect System Design
 
-List the constraints that eliminate options before comparing remaining approaches. For adoption, distinguish the observed design from proposed changes. Prefer the smallest approach that meets the actual requirements and remains operable by the user.
+Establish the existing system and confirmed constraints before proposing changes.
+Separate observed architecture, required changes and optional improvements.
+Preserve the chosen stack and operational workflow unless requirements justify a
+change within the assignment.
 
-Define boundaries and contracts early enough to prevent incompatible implementation. Evaluate maintenance, recurring costs, portability, accessibility, privacy and deployment/delivery needs where relevant. Record selected approach, rejected alternatives, tradeoffs and decisions needing user input. Scope architecture to the domain; do not invent software infrastructure for a writing task.
+Compare viable approaches against the constraints that actually distinguish them:
+data ownership, compatibility, delivery environment, recurring cost, maintenance
+and relevant quality requirements. For writing or marketing, design the editorial
+or channel workflow rather than inventing application infrastructure.
+
+Define the boundaries implementers need: inputs/outputs, ownership, error behavior,
+dependencies and integration assumptions. For changes affecting persisted data or
+external consumers, describe transition, compatibility and recovery implications.
+Use a decision record for consequential choices, including alternatives and the
+reason for selection; do not require one for every local implementation detail.
+
+Return the selected approach, contracts, verification implications and decisions
+needing PM/user input. Distinguish designing a migration or paid integration from
+authorization to execute it.

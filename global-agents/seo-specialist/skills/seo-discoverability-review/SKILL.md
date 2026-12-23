@@ -1,10 +1,26 @@
 ---
 name: "seo-discoverability-review"
-description: "Review content and technical discoverability using actual pages and available search evidence."
+description: "Assess an existing page or content plan for search intent, indexing, and discoverability using available page and search evidence."
 ---
 
-# Seo Discoverability Review
+# SEO Discoverability Review
 
-Identify the target search intent and whether the page satisfies it. Review titles, headings, canonical/indexing signals, internal links and structured data where relevant. Verify observed issues against actual content or rendered output.
+Identify the page, intended audience/query and desired user outcome. Inspect
+actual content or rendered output before recommending changes. Compare the
+page's answer and navigation with the stated intent, rather than optimizing for
+an invented keyword volume or presumed ranking factor.
 
-Use available analytics/search data without fabricating volumes or rank changes. Prioritize actionable findings and distinguish technical fixes from content recommendations. Return verification steps and measurement expectations; no ranking outcome is guaranteed.
+Check relevant titles, headings, internal links, canonical and indexing signals.
+For technical findings distinguish source markup, rendered behavior and
+server/search evidence. A declared canonical is not proof of the URL a search
+engine selected; missing analytics access is not proof of missing traffic.
+Consider structured data only when it represents the actual visible content.
+
+Use available search/analytics data with its time window and limitations.
+Prioritize findings by affected pages, user impact and evidence. Separate content
+recommendations from code/configuration changes and route implementation through
+PM and the responsible role.
+
+Return locations, observed evidence, proposed corrections and how to verify or
+measure them. Do not promise rankings, fabricate search metrics, or submit
+external changes without applicable authorization.
