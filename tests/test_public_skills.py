@@ -21,7 +21,7 @@ class PublicSkillTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="public skill project ")
         self.addCleanup(self.temp.cleanup)
-        self.project = Path(self.temp.name)
+        self.project = Path(self.temp.name).resolve()
         (self.project / ".agent-team").mkdir()
         self.item = {
             "name": "example-skill", "source": "example/skills", "revision": "a" * 40,
