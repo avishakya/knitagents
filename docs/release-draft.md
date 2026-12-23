@@ -2,7 +2,8 @@
 
 **Specialized agents. One close-knit team.**
 
-Status: draft; not tagged or published. GitHub destination pending.
+Draft for [avishakya/knitagents](https://github.com/avishakya/knitagents).
+The repository is public. The alpha remains untagged.
 
 ## Release description
 
@@ -21,7 +22,8 @@ Designer/frontend can also refer to the optional public UI UX Pro Max skill.
 Agent-local definitions pin the source, and each pack includes a user-run helper
 to list, preview or install dependencies. Optional installation needs Node.js
 >=22.20/npx in addition to Python; it does not change normal offline generation.
-Actual third-party installation has not been exercised end to end.
+Disposable installs passed for all three targets on Linux. Runtime use of
+the public skill remains experimental.
 
 ## Getting started
 
@@ -31,21 +33,25 @@ model account. Generate with `python3 scripts/generate_agent_files.py`, read the
 selected pack's README, and review its file list before copying. Preserve hidden
 folders, existing configuration and populated development records.
 
-## Important alpha limitations
+## Existing installations
 
-- Live model-driven phases, independent QA behavior and cross-CLI handoffs have
-  not been verified. Native format validation is not behavioral certification.
-- Grok runtime/discovery remains unverified; its per-role model/effort settings
-  inherit the session. Check the [compatibility matrix](compatibility.md).
-- Hosted Ubuntu/Windows CI has not run from this local checkout. A configured
-  workflow is not a passing matrix. Windows and minimum-Python claims need evidence.
-- No credentials, subscriptions, vendor software or model access are included.
-- Copying into existing projects is a reviewed merge, not an automatic installer.
+Run `python3 scripts/compare_project.py --cli codex --project-type web-dev --target PATH`
+with your CLI and domain before manually merging changes. Migrate the legacy
+metadata to `.agent-team/clis/<cli>/`, preserve local records and review obsolete
+files. Follow the [upgrade guide](design.md#existing-projects-and-cli-switches).
+
+## Alpha limitations
+
+Codex completed one local web phase with specialist QA, correction, recheck
+and documentation. Claude passed plugin inventory checks for all four domains.
+Review the [compatibility matrix](compatibility.md) for the scope of each native
+and workflow check. Live cross-CLI handoffs and Grok runtime remain experimental.
+Each CLI needs its own installation and account access.
 
 ## Maintainer release gate
 
-Before tagging or publishing, choose the GitHub destination, complete the
-required verification or explicitly scope alpha support, review source/privacy
-and provenance findings, enable GitHub private vulnerability and content reporting,
-and obtain applicable authorization for the exact external actions. Track this in
-the [readiness report](../dev-docs/dev/release-readiness.md).
+Before tagging, verify the release candidate on Ubuntu and Windows, review
+distribution notices, enable private vulnerability reporting and verify community
+reporting and hosted forms. Record the evidence in the
+[readiness report](../dev-docs/dev/release-readiness.md). Tagging and publishing
+require authorization for those actions.

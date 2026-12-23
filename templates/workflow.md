@@ -13,7 +13,8 @@ Ignore empty template headings as evidence. Ask a focused question if the projec
 classification changes what work would be authorized.
 
 Planning and adoption do not authorize implementation. Record phase authorization
-with the phase ID, scope, and the user's instruction/date. Resume continues only
+with the phase ID, scope, and the user's instruction/date. Use an explicit
+date or verify against the project clock. Record an unknown date if unavailable. Resume continues only
 an already authorized incomplete phase; if that evidence is missing, ask first.
 The user's explicit pause instructions override the phase-autonomy default.
 
@@ -43,6 +44,8 @@ record unrelated unknowns rather than blocking indefinitely on full archaeology.
 
 ## Execute an authorized phase
 
+Link each phase criterion to requirement IDs and each task to those criteria.
+Supply the task record, relevant decisions and verification expectations.
 The PM creates stable task IDs with owner role, dependencies, scope, acceptance
 criteria, and expected evidence. Delegate substantive work to the relevant roles
 one at a time. Architect resolves proposed changes to established architecture;
@@ -55,6 +58,13 @@ QA failure returns the task to in-progress with evidence and correction scope.
 requires documentation reconciliation (or an explicit evidence-based no-docs-needed
 decision). Do not create a repeated QA/implementation loop without diagnosing the
 failure; stop when a new user decision is necessary or progress is blocked.
+
+Tie QA evidence to the reviewed revision and relevant uncommitted file state
+(use file hashes or a saved diff identifier when HEAD alone is insufficient).
+A changed artifact invalidates affected checks. Reopen those criteria and
+review the correction before accepting. Required unverified checks block
+acceptance. When blocked, record the missing input, prior status, responsible
+role and next check. On Resume inspect partial effects before replaying work.
 
 QA evaluates meaningful completed work during the phase and regression checks
 appropriate to the domain. QA reports findings and does not quietly fix the
@@ -80,7 +90,9 @@ Do not claim hidden reasoning, transcripts, or live sessions transferred.
 
 ## Model and tool limits
 
-Use `.agent-team/pack.json` for requested model policy. Confirm availability in the
+Use the running CLI's `.agent-team/clis/<cli>/pack.json` for requested model
+policy. For old installs use `.agent-team/pack.json` only if its cli matches.
+Resolve an unknown CLI before using another pack's settings. Confirm availability in the
 CLI's model control. Request explicit overrides for unavailable models; never
 silently upgrade to a premium model or change billing/provider. Native client
 fallbacks may override requests: record observed substitutions and ask before

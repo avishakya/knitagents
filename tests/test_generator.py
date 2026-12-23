@@ -13,6 +13,7 @@ import sys
 import tempfile
 import tomllib
 import unittest
+from unittest.mock import patch
 
 
 SOURCE = Path(__file__).resolve().parents[1]
@@ -23,6 +24,10 @@ spec.loader.exec_module(generator)
 
 def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def metadata(project, filename="pack.json"):
+    return project / ".agent-team/clis" / project.parents[1].name / filename
 
 
 def write(path, value):
@@ -55,13 +60,13 @@ class GeneratorTests(unittest.TestCase):
         self.assertEqual(self.generate(), 0)
         self.assertEqual(len(self.packs()), 12)
         for project in self.packs():
-            pack = read(project / ".agent-team/pack.json")
+            pack = read(metadata(project))
             self.assertEqual(pack["account_mode"], "subscription")
             self.assertEqual(len(pack["agents"]), len(set(pack["agents"])))
             self.assertIn("project-manager", pack["agents"])
             self.assertTrue((project / "dev-docs/dev/task-board.md").is_file())
             self.assertTrue((project / "dev-docs/docs/architecture.md").is_file())
-            self.assertTrue((project / "AGENT-TEAM-SETUP.md").is_file())
+            self.assertTrue((metadata(project, "setup.md")).is_file())
             cli = pack["cli"]
             adapter = read(self.root / f"cli-adapters/{cli}/adapter.json")
             entry = (project / adapter["entry_file"]).read_text()
@@ -101,7 +106,7 @@ class GeneratorTests(unittest.TestCase):
     def test_detached_packs_retain_exact_license_and_notices(self):
         self.generate()
         for project in self.packs():
-            pack = read(project / ".agent-team/pack.json")
+            pack = read(metadata(project))
             with tempfile.TemporaryDirectory(prefix="detached project ") as target:
                 copied = Path(target) / "application"
                 shutil.copytree(project, copied)
@@ -135,7 +140,7 @@ class GeneratorTests(unittest.TestCase):
         self.generate(cli="codex", project_type="web-dev")
         project = self.root / "codex/web-dev/project"
         self.assertFalse((project / ".agent-team/THIRD_PARTY_NOTICES.md").exists())
-        self.assertIsNone(read(project / ".agent-team/pack.json")["notices_file"])
+        self.assertIsNone(read(metadata(project))["notices_file"])
         self.assertTrue((project / ".agent-team/LICENSE").is_file())
 
     @unittest.skipIf(os.name == "nt", "Symlink permissions differ on Windows")
@@ -175,7 +180,7 @@ class GeneratorTests(unittest.TestCase):
         write(meta, data)
         self.generate(cli="claude", project_type="content-writing")
         project = self.root / "claude/content-writing/project"
-        self.assertNotIn("frontend", read(project / ".agent-team/pack.json")["agents"])
+        self.assertNotIn("frontend", read(metadata(project))["agents"])
         self.assertTrue((project / ".claude/skills/frontend-interface-delivery/SKILL.md").is_file())
 
     def test_agent_selection_updates_consumers_of_its_owned_skills(self):
@@ -188,7 +193,7 @@ class GeneratorTests(unittest.TestCase):
         source.write_text(source.read_text() + "\nAdditional shared verification step.\n")
         self.generate(agent="frontend")
         for project in self.packs():
-            pack = read(project / ".agent-team/pack.json")
+            pack = read(metadata(project))
             self.assertEqual((project / pack["skill_dir"] / "frontend-interface-delivery/SKILL.md").read_bytes(), source.read_bytes())
         self.assertEqual(self.generate(check=True), 0)
 
@@ -232,7 +237,7 @@ class GeneratorTests(unittest.TestCase):
     def test_public_dependencies_are_scoped_optional_and_available_in_detached_pack(self):
         self.generate()
         for project in self.packs():
-            manifest = read(project / ".agent-team/public-skills.json")
+            manifest = read(metadata(project, "public-skills.json"))
             self.assertTrue((project / ".agent-team/install_public_skills.py").is_file())
             names = [item["name"] for item in manifest["skills"]]
             self.assertEqual(names, [] if project.parent.name == "content-writing" else ["ui-ux-pro-max"])
@@ -256,7 +261,7 @@ class GeneratorTests(unittest.TestCase):
         write(definition, data)
         self.generate(agent="designer")
         self.assertEqual(self.generate(check=True), 0)
-        manifest = read(self.root / "codex/content-writing/project/.agent-team/public-skills.json")
+        manifest = read(self.root / "codex/content-writing/project/.agent-team/clis/codex/public-skills.json")
         self.assertEqual(manifest["skills"][0]["revision"], "b" * 40)
 
     def test_unknown_public_dependency_fails_before_generation(self):
@@ -278,7 +283,7 @@ class GeneratorTests(unittest.TestCase):
         architect = tomllib.loads((project / ".codex/agents/architect.toml").read_text())
         self.assertEqual(architect["model"], "custom-model")
         self.assertEqual(architect["model_reasoning_effort"], "high")
-        self.assertEqual(read(project / ".agent-team/pack.json")["account_mode"], "api")
+        self.assertEqual(read(metadata(project))["account_mode"], "api")
 
     def test_unverified_grok_override_is_rejected_before_any_output(self):
         write(self.root / "model-policies/local.json", {"clis": {"grok": {"agents": {"documenter": {"model": "custom"}}}}})
@@ -306,6 +311,157 @@ class GeneratorTests(unittest.TestCase):
         with self.assertRaisesRegex(generator.PackError, "Unsafe"):
             self.generate()
         self.assertEqual(self.packs(), [])
+
+    def compare(self, target, code, cli="codex"):
+        before = hashes(target)
+        result = subprocess.run(
+            [sys.executable, "-B", str(self.root / "scripts/compare_project.py"), "--cli", cli,
+             "--project-type", "web-dev", "--target", str(target), "--json"], capture_output=True, text=True)
+        self.assertEqual(result.returncode, code, result.stderr + result.stdout[:150])
+        self.assertEqual(hashes(target), before)
+        return {item["path"]: item["status"] for item in json.loads(result.stdout)["files"]}
+
+    def test_compare_project_does_not_mutate_or_generate(self):
+        target = self.root / "my application"
+        target.mkdir()
+        self.assertEqual(set(self.compare(target, 1).values()), {"missing"})
+        self.assertFalse((self.root / "codex").exists())
+        self.generate(cli="codex", project_type="web-dev")
+        shutil.copytree(self.root / "codex/web-dev/project", target, dirs_exist_ok=True)
+        self.assertEqual(set(self.compare(target, 0).values()), {"identical"})
+        for name in ("AGENTS.md", ".codex/config.toml", "dev-docs/dev/task-board.md",
+                     ".agent-team/domain.md", "personal.txt"):
+            (target / name).write_text("custom")
+        (target / ".codex/agents/qa.toml").unlink()
+        (target / ".codex/agents/older.toml").write_text("old")
+        prior = target / ".agent-team/clis/codex/pack.json"
+        data = read(prior)
+        data["agents"].append("older")
+        write(prior, data)
+        entries = self.compare(target, 1)
+        self.assertEqual(entries["AGENTS.md"], "merge required")
+        self.assertEqual(entries[".codex/config.toml"], "merge required")
+        self.assertEqual(entries["dev-docs/dev/task-board.md"], "protected")
+        self.assertEqual(entries[".agent-team/domain.md"], "modified")
+        self.assertEqual(entries[".codex/agents/qa.toml"], "missing")
+        self.assertEqual(entries[".codex/agents/older.toml"], "obsolete candidate")
+        self.assertNotIn("personal.txt", entries)
+        prior.rename(target / ".agent-team/pack.json")
+        self.assertEqual(self.compare(target, 1)[".codex/agents/older.toml"], "obsolete candidate")
+        (target / ".codex/agents/qa.toml").mkdir()
+        self.assertEqual(self.compare(target, 2)[".codex/agents/qa.toml"], "conflict")
+
+    def test_combined_cli_packs_preserve_shared_files(self):
+        self.generate(project_type="web-dev")
+        target = self.root / "combined"
+        for project in self.packs():
+            for path in project.rglob("*"):
+                if not path.is_file():
+                    continue
+                dest = target / path.relative_to(project)
+                if dest.exists():
+                    self.assertEqual(dest.read_bytes(), path.read_bytes(), str(dest))
+                else:
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(path, dest)
+        for cli in generator.CLIS:
+            self.assertEqual(set(self.compare(target, 0, cli).values()), {"identical"})
+
+    def test_identical_unmanaged_file_requires_explicit_adoption(self):
+        dest = self.root / "codex/web-dev/project/.agent-team/LICENSE"
+        dest.parent.mkdir(parents=True)
+        shutil.copyfile(self.root / "LICENSE", dest)
+        before = hashes(self.root)
+        with self.assertRaisesRegex(generator.PackError, "unmanaged"):
+            self.generate()
+        self.assertEqual(hashes(self.root), before)
+        self.generate(force=True)
+        self.assertEqual(self.generate(check=True), 0)
+
+    def test_invalid_adapter_rejected_before_output(self):
+        path = self.root / "cli-adapters/grok/adapter.json"
+        original = read(path)
+        for key, value in (("extension", "toml"), ("entry_file", ".grok"),
+                           ("entry_file", ".GROK/agents"), ("capabilities", [])):
+            with self.subTest(field=key, value=value):
+                write(path, dict(original, **{key: value}))
+                with self.assertRaisesRegex(generator.PackError, "adapter.json"):
+                    self.generate()
+                self.assertFalse((self.root / "claude").exists())
+
+    def test_bad_source_types_name_file_and_field(self):
+        for name, key in (("global-agents/qa/agent.json", "skills"),
+                          ("project-types/web-dev/project.json", "agents")):
+            path = self.root / name
+            data = read(path)
+            write(path, dict(data, **{key: [{}]}))
+            with self.assertRaisesRegex(generator.PackError, path.name + ".*" + key):
+                self.generate()
+            write(path, data)
+        write(self.root / "model-policies/local.json",
+              {"clis": {"codex": {"categories": {"execution": []}}}})
+        with self.assertRaisesRegex(generator.PackError, "local.json.*execution"):
+            self.generate()
+        self.assertEqual(self.packs(), [])
+
+    def test_prior_role_and_skill_owner_are_selected_after_removal(self):
+        role = self.root / "global-agents/writer/agent.json"
+        data = read(role)
+        write(role, dict(data, skills=data["skills"] + ["designer-experience-spec"]))
+        self.generate()
+        write(role, data)
+        domain = self.root / "project-types/digital-marketing/project.json"
+        roster = read(domain)
+        roster["agents"].remove("designer")
+        write(domain, roster)
+        self.assertEqual(self.generate(agent="designer", check=True), 1)
+        self.generate(agent="designer")
+        self.assertEqual(self.generate(check=True), 0)
+
+    def test_case_only_rename_cannot_delete_replacement(self):
+        old = self.root / "templates/dev-docs/docs/note.md"
+        old.write_text("one")
+        self.generate(cli="codex", project_type="web-dev")
+        old.unlink()
+        old.with_name("Note.md").write_text("two")
+        before = hashes(self.root)
+        with self.assertRaisesRegex(generator.PackError, "Case-only"):
+            self.generate(cli="codex", project_type="web-dev", force=True)
+        self.assertEqual(hashes(self.root), before)
+
+    def test_renamed_skill_removes_previous_owned_files(self):
+        self.generate(cli="codex")
+        folder = self.root / "global-agents/frontend"
+        prior, new = "frontend-interface-delivery", "frontend-ui"
+        (folder / "skills" / prior).rename(folder / "skills" / new)
+        for path in (folder / "agent.json", folder / "skills" / new / "SKILL.md"):
+            path.write_text(path.read_text(encoding="utf-8").replace(prior, new), encoding="utf-8")
+        self.generate(cli="codex", agent="frontend")
+        skills = self.root / "codex/web-dev/project/.agents/skills"
+        self.assertFalse((skills / prior / "SKILL.md").exists())
+        self.assertTrue((skills / new / "SKILL.md").exists())
+        self.assertEqual(self.generate(cli="codex", check=True), 0)
+
+    def test_removed_domain_reported_without_deletion(self):
+        self.generate()
+        shutil.rmtree(self.root / "project-types/web-dev")
+        before = hashes(self.root)
+        self.assertEqual(self.generate(check=True), 1)
+        self.generate(force=True)
+        self.assertEqual(hashes(self.root), before)
+        self.assertEqual(self.generate(project_type="mobile-dev", check=True), 0)
+
+    def test_failed_atomic_write_preserves_old_file_and_manifest(self):
+        self.generate(cli="codex", project_type="web-dev")
+        base = self.root / "codex/web-dev"
+        before = hashes(base)
+        (self.root / "LICENSE").write_text("changed")
+        with patch("os.replace", side_effect=OSError("disk full")):
+            with self.assertRaisesRegex(generator.PackError, "disk full"):
+                self.generate(cli="codex", project_type="web-dev")
+        self.assertEqual(hashes(base), before)
+        self.generate(cli="codex", project_type="web-dev")
+        self.assertEqual(self.generate(cli="codex", project_type="web-dev", check=True), 0)
 
     def test_modified_generated_output_requires_force(self):
         self.generate(cli="codex", project_type="web-dev")

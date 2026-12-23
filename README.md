@@ -2,7 +2,8 @@
 
 **Specialized agents. One close-knit team.**
 
-The first alpha is being prepared. See [compatibility](docs/compatibility.md) for tested
+The first alpha is being prepared. All 12 packs generate locally.
+Codex completed a web development phase with QA and corrections. See [compatibility](docs/compatibility.md) for tested
 coverage and [release readiness](dev-docs/dev/release-readiness.md) for launch status.
 
 Maintain agents once. Generate a team for **Claude Code, Codex, or Grok Build**,
@@ -41,7 +42,56 @@ Use one appropriate prompt, then review the plan and authorize a phase, e.g.
 corrections and documentation. It pauses only for required decisions, unresolved
 blockers or an explicit task-by-task preference. The next phase needs authorization.
 
+## First project example
+
+Generate one pack, copy it to a new empty directory and start Codex there.
+This Unix example uses a temporary project. Save it elsewhere to keep it.
+
+```sh
+python3 scripts/generate_agent_files.py --cli codex --project-type web-dev
+demo_dir=$(mktemp -d) || exit 1
+cp -R codex/web-dev/project/. "$demo_dir/"
+python3 scripts/compare_project.py --cli codex --project-type web-dev --target "$demo_dir"
+cd "$demo_dir" || exit 1
+codex
+```
+
+Ask the PM to initialize an offline settings page that saves a display name and
+handles unavailable browser storage. Review the plan, then say `Start P1` using
+the actual phase ID. Inspect the task board, QA evidence and guide at completion.
+See [repeatable exercises](docs/acceptance.md) for all four domains.
+
+## Upgrading or switching CLIs
+
+From this checkout, preview the selected pack against an existing project.
+
+```sh
+python3 scripts/compare_project.py --cli codex --project-type web-dev --target /path/to/project
+```
+
+Add `--json` for automation. Exit 0 means all expected files match, 1 means
+review is needed, and 2 indicates invalid input or a conflict. The preview
+renders from source in memory and leaves both folders untouched. Manually
+merge entry files and configuration, keep populated records, and review
+[legacy metadata and recovery](docs/design.md#existing-projects-and-cli-switches)
+before updating. In a combined project pass `--cli codex` (or the running CLI)
+to the optional skill helper.
+
 ## Maintained sources
+
+```mermaid
+flowchart LR
+    A[Roles and skills] --> V[Validate sources]
+    B[Project types and policy] --> V
+    V --> R[Render pack in memory]
+    C[Adapters and templates] --> R
+    R --> G[Preflight and generate]
+    R --> D[Compare with target]
+    G --> P[Standalone CLI pack]
+    P --> M[Manual project merge]
+    D --> M
+```
+
 
 ```text
 global-agents/<agent>/
@@ -97,13 +147,15 @@ python3 scripts/generate_agent_files.py --dry-run
 ```
 
 `--agent` rebuilds every matching pack containing that role or depending on its
-owned skills, including shared instructions/metadata. Output is deterministic: unchanged runs write
+owned skills, including previous contributors recorded in each pack manifest. Output is deterministic: unchanged runs write
 nothing. `--check` exits 1 for stale/missing output; `--dry-run` reports without
 writing. Invalid input/conflicts exit 2; successful generation exits 0.
 
-The ownership manifest tracks generated files and removes obsolete owned files.
+The ownership manifest tracks generated files. The generator removes obsolete
+owned files within active packs. A full check flags removed project types and
+preserves their folders for manual review.
 Modified generated files and unmanaged files at expected output paths cause a
-conflict; move the edits into maintained sources or explicitly use `--force` to
+conflict, even for identical unmanaged files. Move the edits into maintained sources or explicitly use `--force` to
 replace those generated files. Unrelated unmanaged files are preserved. Force
 never means overwriting an installed target project. Source and output symlinks
 are rejected. All packs are validated before the first output change.

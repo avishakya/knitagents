@@ -29,6 +29,12 @@ python3 scripts/generate_agent_files.py --check
 On Windows, use `py -3` or `python` instead of `python3`. The root shell/batch
 wrappers forward generator arguments and can be launched from other directories.
 
+Optional local native checks use disposable projects. Run
+`python3 scripts/verify_native.py --cli claude` for plugin inventory or
+`python3 scripts/verify_native.py --cli codex` for startup context. The script
+reports resource counts and keeps private prompt contents out of its output.
+These checks do not request model inference.
+
 ## Edit the maintained source
 
 - Roles: edit `global-agents/<role>/instructions.md` and `agent.json`.

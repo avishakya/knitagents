@@ -1,42 +1,39 @@
 # KnitAgents compatibility and verification matrix
 
-This is an initial alpha scaffold, not an end-to-end certification of the CLIs.
-The generator targets each documented native format. Model availability, native
-discovery, delegation and actual workflow behavior are separate claims.
+Checked 2026-12-23 on Linux with Python 3.14.4, Claude Code 2.1.332 and
+Codex CLI 0.179.0. See [validation](validation.md) and [acceptance exercises](acceptance.md).
 
-Evidence baseline: local Linux, Python 3.14.4, Claude Code 2.1.332 and Codex CLI
-0.179.0, checked on 2026-12-23. See [validation](validation.md) for results and
-[acceptance scenarios](acceptance.md) for live verification procedures.
+- **Generated** means offline rendering and static checks passed.
+- **Native validated** requires the named tooling to identify the resources
+  being tested. A successful command with no inventory is insufficient.
+- **Runtime tested** requires an observed phase with specialist delivery, QA
+  failure, correction, recheck, documentation and closure.
+- **Handoff tested** requires an interrupted phase resumed in a different CLI.
+- **Experimental** applies to behavior without the required evidence.
 
-| CLI / all four project types | Generation and static checks | Native evidence | Live phase / handoff |
-|---|---|---|---|
-| Claude Code | Pack generation, portable frontmatter, skill/resource resolution | Strict native validation passed for agent and skill folders | Unverified |
-| Codex | Pack generation, TOML parsing, skill/resource resolution | Startup context rendering passed; full delegation not exercised | Unverified |
-| Grok Build | Pack generation and portable Markdown/frontmatter checks | Unverified; CLI unavailable locally | Unverified |
+| CLI | All four domains | Native evidence | Runtime | Cross-CLI handoff |
+|---|---|---|---|---|
+| Claude Code | Generated | Plugin inventory validated for all domains. GLM-5.4 startup identified the web PM and specialist roles | Experimental, GLM quota blocked the phase | Experimental |
+| Codex | Generated | Native validated for startup entry and skill paths | Runtime tested on web-dev. Adopt with self-review exercised on content-writing. Other workflows experimental | Experimental |
+| Grok Build | Generated | Experimental, executable unavailable | Experimental | Experimental |
 
-The four types are web-dev, mobile-dev, digital-marketing and content-writing.
-No row claims that a model has executed the agents or completed a real project.
+The domains are web-dev, mobile-dev, digital-marketing and content-writing.
+Native checks cover the specific resources named above. They leave account
+entitlement, model substitutions and unexercised workflows unverified.
 
 ## Runtime and platform matrix
 
-| Environment | Evidence | Status |
-|---|---|---|
-| Python 3.14.4, local Linux | Automated suite, generator/check, Unix wrapper including paths with spaces | Passed locally; Windows-specific test skipped |
-| Python 3.11, Ubuntu | Configured GitHub Actions matrix | Hosted run pending |
-| Python 3.14, Ubuntu | Configured GitHub Actions matrix | Hosted run pending |
-| Python 3.11 / 3.14, Windows | Configured matrix and Windows batch execution test | Hosted run pending |
-| macOS | POSIX wrapper supplied; no macOS run performed | Unverified |
+| Environment | Result |
+|---|---|
+| Python 3.14.4 on local Linux | Current offline checks passed, Windows batch test skipped |
+| Python 3.11 and 3.14 on Ubuntu and Windows | [Four jobs passed at 34196dc](https://github.com/avishakya/knitagents/actions/runs/51308167054). Rerun on the release candidate |
+| macOS | Unverified |
 
-Python 3.11+ is required by the generator (including standard-library tomllib).
-Generation and unit tests do not require model credentials. The CLI must be
-installed and authenticated separately for native/live work.
-
-Optional public-skill installation additionally requires Node.js >=22.20 and npx.
-The helper uses pinned skills@1.12.2 and source commits. Its process behavior,
-path checks, license retention and offline modes are fixture-tested; no real npm
-or third-party skill installation has been run. Public Grok skills use universal
-`.agents/skills/` discovery, which remains unverified locally. See
-[public skills](public-skills.md) for the separate prerequisites and limitations.
+Generation and unit tests require Python 3.11+ and use its standard library.
+The optional public-skill installer passed disposable installation checks on
+Linux with Node.js 22.22.1, npx and skills@1.12.2 for all three CLI targets.
+Native use of the downloaded skill remains unverified. See
+[public skills](public-skills.md) for recovery and installation instructions.
 
 ## Native files
 

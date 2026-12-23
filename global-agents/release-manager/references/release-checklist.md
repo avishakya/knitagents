@@ -1,6 +1,10 @@
 # Public-repository release checklist
 
-Assess applicability before editing. Record each item's status and evidence in
+Use the deliverable and its distribution channel to determine applicability.
+For a service, check deployment and rollback. For a library or template, inspect
+the published package. For editorial and campaign assets, verify attribution,
+claim approval and the delivery format. Apply CLI, skill and handoff checks only
+to projects offering them. Use the repository host's actual reporting routes. Record each item's status and evidence in
 the readiness report: complete, pending-decision, blocked, unverified, or
 not-applicable with a rationale. Do not mark an item complete because a file with
 the expected name exists.
@@ -11,13 +15,13 @@ the expected name exists.
 | Naming/domain, if requested | Check matching projects and products; inspect registry/registrar evidence for requested domains; record date and uncertainty | Linked observations, not an availability guarantee or trademark clearance |
 | Rights and license | Confirm ownership/provenance and user license choice; add exact standard license with appropriate attribution; retain third-party notices | License text, confirmed holder, provenance findings and notice inventory |
 | Copyable output | Include applicable license/attribution in copied templates, prompts and packs; clarify that unrelated application code may use its own license as permitted by the chosen terms | Generated/copied artifact inspection and a meaningful license-propagation check |
-| User prerequisites | State Python/runtime minimums, CLI/version expectations, account/model access and intentional API configuration | Actual setup and generation commands plus documented access limits |
-| Getting started | Explain generation, hidden folders, existing-config merging, Initialize/Adopt/Resume and safe updates | Reproducible example and reviewed links; no destructive blanket copy instructions |
-| Contributions | Add CONTRIBUTING.md explaining source ownership, agent-local skills, tests, regeneration, PR expectations and contribution licensing | Instructions match repository behavior and commands actually checked |
+| User prerequisites | State applicable runtime, tools, version and account prerequisites | Actual setup and generation commands plus documented access limits |
+| Getting started | Demonstrate first use, adoption and safe updates for this deliverable | Reproducible example and reviewed links; no destructive blanket copy instructions |
+| Contributions | Add CONTRIBUTING.md explaining source ownership, checks, build or editorial review, PR expectations and contribution licensing | Instructions match repository behavior and commands actually checked |
 | Community | Add CODE_OF_CONDUCT.md using a suitable attributed policy and a real reporting route | User-confirmed or existing reporting route; no invented contact identity |
 | Security | Add SECURITY.md with supported versions and private reporting instructions; inspect source and available history for secrets/private material | Documented actual route, scan scope/results, and redacted actionable findings |
-| Issues/PRs | Add focused bug and feature forms plus a PR checklist covering CLI/version/domain and verification evidence | Valid template structure and required context without requesting secret values |
-| Compatibility | Separate generation/parse tests, native discovery, end-to-end behavior and cross-CLI handoffs by platform/version | Dated evidence matrix with explicit unverified cells |
+| Issues/PRs | Add focused bug and feature forms plus a PR checklist covering versions and relevant context and verification evidence | Valid template structure and required context without requesting secret values |
+| Compatibility | Separate static and end-to-end evidence by supported platform or format | Dated evidence matrix with explicit unverified cells |
 | CI | Review automation and run appropriate local checks; inspect hosted results when a remote/run exists | Local results plus actual hosted run links, or explicit hosted-CI limitation |
 | Versioning | Propose an initial version consistent with maturity; prepare changelog and release notes without overstating support | Reviewed draft tied to actual changes and known limitations |
 | Publishing | Prepare the destination, file list, version, visibility and exact external actions for review | Existing applicable authorization or a concrete final authorization request |

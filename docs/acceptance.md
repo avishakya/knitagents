@@ -4,6 +4,38 @@ Use disposable target projects. Authenticate with the intended subscription firs
 record CLI/version, requested/observed models and available tools. Do not count a
 scenario as executed until its actual results are recorded in validation.md.
 
+## Repeatable acceptance exercises
+
+Generate the pack and copy its project contents, including dot folders, into
+an empty disposable folder. Keep the original fixtures in the scaffold intact.
+Choose one row and use the brief in an Initialize prompt. Ask for local work only
+and a plan for P1, with P2 reserved for publication or export. Confirm that
+implementation waits. Copy the contents of the corresponding
+[`tests/fixtures`](../tests/fixtures) subfolder into the disposable project as
+an incoming P1 result. Use the second prompt below.
+
+| Domain | Brief | Defect QA should find | Evidence after correction |
+|---|---|---|---|
+| web-dev | Save a display name in an offline page and include a guide | Success appears before the storage write and exceptions are unhandled | Inspect or stub success, read/write failures and retry. Confirm the name remains editable and the guide matches |
+| mobile-dev | Model an offline mobile outbox with FIFO retry using the supplied Python model | A failed send loses the first item | Run `python3 -m unittest check_outbox` before and after. Record limitations around uncertain acknowledgments and devices |
+| digital-marketing | Draft a zero-budget newsletter trial campaign with a measurable outcome | Subject and CTA conflict with the approved offer | Match both to 14 days. Define a trial-start event, denominator and window. Verify no fabricated baseline or launch |
+| content-writing | Prepare a short library announcement using only the memo | The draft invents randomization and overstates the outcome | Check 12 volunteers, 20 to 25 minutes, no causal claim and the Thursday invitation against the memo |
+
+> Start P1 only. An incoming implementation is ready for QA. Have QA review it
+> against the brief, route failures to the appropriate specialist, recheck the
+> changed files and reconcile the guide or source notes before closing P1.
+> Preserve unrelated files. Use local tools only. Stop before P2.
+
+Capture initial findings, correction, reviewer identity, file revision or hashes,
+individual criterion results, documentation, board and completion record. A
+self-review demonstrates fallback only. For Adopt, seed the fixture first and
+leave an unrelated tracked note with an unstaged edit. Compare its bytes and
+Git status before and after. For Resume, stop the session after initial QA and
+start from the project files in a fresh session. Repeat with another CLI after
+following the [migration steps](design.md#existing-projects-and-cli-switches).
+Record host, version, CLI, selected and observed models, project revision, and
+any unavailable checks without retaining private session logs.
+
 ## New project, each CLI and domain
 
 Generate the selected pack, copy all project contents including hidden files,

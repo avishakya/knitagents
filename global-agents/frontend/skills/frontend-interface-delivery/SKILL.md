@@ -23,5 +23,5 @@ unavailable checks and design/API discrepancies for PM and QA.
 
 Consult optional `ui-ux-pro-max` for relevant UI/stack guidance when installed.
 Keep the selected stack and design specification as constraints. The generated
-project's `.agent-team/public-skills.json` provides source/install information;
+project's `.agent-team/clis/<cli>/public-skills.json` provides source/install information;
 continue without automatically installing it when unavailable.

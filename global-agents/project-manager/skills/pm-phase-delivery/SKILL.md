@@ -22,8 +22,8 @@ failures before another attempt; stop for an unresolved dependency or decision
 that changes authorized scope. Keep independent authorized work moving where
 possible. Acceptance requires criterion-level evidence, not a worker's summary.
 
-Reconcile status at results, QA outcomes and blockers using the shared workflow's
-states. Send accepted changes to documenter; record a justified no-docs-needed
+Reconcile status at results, QA outcomes and blockers using the states in
+`.agent-team/workflow.md`. Send accepted changes to documenter; record a justified no-docs-needed
 outcome where appropriate. Close only after acceptance and documentation are
 satisfied. Report delivered work, evidence, limitations and the proposed next
 phase; await its authorization.

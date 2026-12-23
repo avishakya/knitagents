@@ -55,8 +55,8 @@ authoritative sources when available; no domain is automatically purchased.
 
 For this scaffold, the user confirmed MIT, copyright Avista Shakya, and GitHub-based
 reporting. The confirmed project name is KnitAgents with the tagline
-"Specialized agents. One close-knit team." The GitHub destination is still
-undecided; hosted reporting settings and CI remain to be verified. Actual preparation and remaining
+"Specialized agents. One close-knit team." The [repository](https://github.com/avishakya/knitagents)
+is public. The baseline CI matrix passed. Private reporting still needs activation and verification. Actual preparation and remaining
 launch actions are recorded in [release readiness](../dev-docs/dev/release-readiness.md).
 Creating the agent alone does not complete public-release preparation.
 

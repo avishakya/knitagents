@@ -1,6 +1,6 @@
 # Acceptance report
 
-- Task / artifact revision:
+- Task / requirement IDs / artifact revision and any uncommitted file hashes:
 - Reviewer role and observed CLI/model, if available:
 - Criterion -> check -> evidence -> pass/fail/unverified:
 - Regression checks and results:

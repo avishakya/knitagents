@@ -1,5 +1,29 @@
 # KnitAgents public-release readiness
 
+## Current assessment, 2026-12-23
+
+**The repository is public. The proposed 0.1.0-alpha.1 release remains blocked.**
+The [GitHub repository](https://github.com/avishakya/knitagents) tracks main.
+Remote and local HEAD matched at `34196dc` before this update. No remote Git tags
+were returned. This assessment covers the local changes based on that commit.
+The earlier preparation snapshots below are retained for historical evidence.
+
+| Area | Result | Remaining action |
+|---|---|---|
+| Private reporting | Blocked. The [repository reporting endpoint](https://api.github.com/repos/avishakya/knitagents/private-vulnerability-reporting) returned disabled | An administrator must enable and verify the private reporting route before release |
+| Community and issue forms | Both local issue forms parsed with unique field IDs. Public form requests redirected to sign-in | Verify signed-in form rendering and administrator content reporting |
+| CI | [Four baseline jobs passed](https://github.com/avishakya/knitagents/actions/runs/51308167054) | Verify the same jobs on the actual release candidate |
+| Generation and distribution | 63 tests passed locally, one Windows skip. All 12 packs match, license and notices included | Recheck the candidate's source, provenance and generated inventory |
+| Optional skills | Disposable installs passed for the three CLI targets | Native use remains unverified |
+| Workflow | Codex web P1 completed. Content-writing adoption preserved staged and unstaged changes | Keep untested combinations and cross-CLI handoffs experimental |
+| Release | [Draft](../../docs/release-draft.md) updated. No tag or publication made by this work | Review candidate evidence and obtain applicable authorization for release actions |
+
+See [current validation](../../docs/validation.md) for commands, versions and
+limits. Earlier claims about missing remotes, test counts and pending baseline
+CI below have been superseded.
+
+## Historical local preparation
+
 ## Assessment
 
 - Date: 2026-12-23.

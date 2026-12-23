@@ -22,7 +22,7 @@ the generator is not a general YAML parser.
 
 A project manifest contains `name`, `title`, and ordered `agents`. Its sibling
 instructions specialize the workflow. Shared roles remain domain-neutral.
-All project manifests require a PM. Models are configured independently by CLI,
+All project manifests require a PM and a nonempty title. Models are configured independently by CLI,
 category, and optional role override. See the model policy guide.
 
 ## Rendering and outputs
@@ -48,10 +48,57 @@ The pack does not contain credentials or sessions.
 
 All selected packs are rendered and checked for path/file conflicts before output
 mutation. Ownership manifests track hashes, allow deterministic no-op generation,
-and identify stale owned output. Edited output requires explicit force. Generation
-is preflighted, not a filesystem transaction: an OS/disk error during writes can
-leave partial output; rerun generation after resolving it. No target installer
+and identify stale owned output. Edited output requires explicit force. Each file is replaced atomically
+from its own directory. The ownership manifest is replaced last in each pack.
+A disk error can leave a partial pack. Follow the recovery steps below. No target installer
 is included. Existing-app merging stays reviewable and explicit.
+
+The CLI delegates to `scripts/knit/`. Source loading resolves role ownership,
+dependencies and model policy. Validation checks metadata and portable paths.
+Rendering produces a mapping of paths to bytes. The generator preflights all
+selected packs before mutation. The comparison CLI uses the same renderer and
+never calls the writer. A manifest's `contributors` includes roster members and
+owners of all required or public skills. Older manifests use recorded paths and
+available source ownership. Run full regeneration during migration.
+
+## Existing projects and CLI switches
+
+1. Stop the prior PM and workers. Back up local work. From the scaffold run
+   `python3 scripts/compare_project.py --cli codex --project-type web-dev --target PATH`
+   with the intended CLI and domain. The target must exist.
+2. Copy missing files including hidden directories. Merge entry instructions and
+   native configuration by hand. Preserve populated `dev-docs/`, shared role
+   resources, decisions and personal instructions. Inspect modified files with
+   a local diff. An obsolete candidate comes from the prior roster or skill list
+   for that CLI. Check current users before retiring anything.
+3. Legacy packs kept `pack.json` and `public-skills.json` directly under
+   `.agent-team/`, with `AGENT-TEAM-SETUP.md` at the project root. Check their
+   CLI identity. Install the new copies together under `.agent-team/clis/<cli>/`
+   as `pack.json`, `public-skills.json` and `setup.md`. Review local changes
+   before archiving old files. Keep each CLI's metadata separate and update the
+   shared helper. A matching scoped manifest takes precedence over a legacy one.
+4. For a second CLI, use the same domain. Keep one shared workflow and one set
+   of development records. Codex and Grok share the entry file. Verify the
+   desired pack with the comparison command and review intentional differences.
+   Resume from actual working files and authorization records.
+
+JSON reports include `cli`, `project_type` and a sorted `files` array of
+`path` and `status`. Status values are `identical`, `missing`, `modified`,
+`merge required`, `protected`, `obsolete candidate` and `conflict`. Populated
+records and intentional merges continue to return 1. A conflicting file type
+or symlink returns 2. Unrelated files are outside the comparison.
+
+## Troubleshooting
+
+- **Interrupted generation.** Resolve the I/O error and run `--check`. Preserve
+  local edits. Move conflicting files or the affected pack aside and regenerate.
+  Use `--force` only after review, including for adopting byte-identical files.
+- **Obsolete managed pack.** Move the old managed directory outside the CLI
+  output tree after reviewing its contents. The generator leaves it intact.
+- **Multiple packs.** Specify `--cli` when running the public skill helper.
+  Check [interruption recovery](public-skills.md) before rerunning it.
+- **No specialist discovery.** Check hidden folders and the host's project
+  settings. Record fallback review as self-review and keep missing checks open.
 
 ## Extending the library
 

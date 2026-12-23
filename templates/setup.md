@@ -18,7 +18,16 @@ files. This command can overwrite files: use it only after reviewing the target.
 On Windows enable hidden-file visibility and copy all contents, or use an
 equivalent copy tool with overwrite handling. No installer is run by this pack.
 
-When switching CLIs, add native agent/skill files from the new pack and merge its
+From the scaffold checkout, preview an existing project with
+`python3 scripts/compare_project.py --cli {{CLI}} --project-type {{DOMAIN}} --target /path/to/target`.
+Review each change manually. Keep the shared workflow, populated development
+records and other CLIs' folders. This CLI's setup, pack and dependency metadata
+belong together under `.agent-team/clis/{{CLI}}/`. Old installations may have
+flat metadata. Match its recorded CLI, review against the new files, and archive
+the obsolete metadata only after migrating that CLI. Select the running CLI with
+`--cli {{CLI}}` for every helper command in a combined project.
+
+When switching CLIs, stop prior workers, add the new native files and merge its
 entry instructions. Keep the existing project state and documentation. Codex and
 Grok share the `AGENTS.md` entrypoint; merge rather than replace it. Preserve one
 consistent workflow in `.agent-team/` and review old packs for stale instructions.
@@ -66,8 +75,8 @@ keys/providers separately through the CLI. This field does not switch billing.
 
 Bundled skills are ready after copying the pack. Each skill contains its own
 instructions and any required resources. No external skill is required in v1.
-Optional public dependencies are declared in `.agent-team/public-skills.json`.
-List them with `python3 .agent-team/install_public_skills.py --list`, preview with
+Optional public dependencies are declared in `.agent-team/clis/{{CLI}}/public-skills.json`.
+List them with `python3 .agent-team/install_public_skills.py --cli {{CLI}} --list`, preview with
 `--dry-run`, and download with `--install`. The user runs installation explicitly;
 normal generation and agent tasks do not download software automatically.
 Installation needs Node.js >=22.20/npx and uses pinned skills@1.12.2, a pinned

@@ -44,14 +44,46 @@ def checked_path(root, name):
 
 
 def pending_path(project, cli, name):
-    return checked_path(project, f".agent-team/public-skill-installs/{cli}/{name}.pending.json")
+    root = SKILL_ROOTS[cli]
+    return checked_path(project, f".agent-team/public-skill-installs/{root}/{name}.pending.json")
 
 
-def load_manifest(project):
-    path = checked_path(project, ".agent-team/public-skills.json")
+def records_for(project, cli, name):
+    # Claude's installer can touch both its native and universal directories.
+    roots = {SKILL_ROOTS[cli], ".agents/skills"}
+    for tool, root in SKILL_ROOTS.items():
+        if root in roots:
+            yield checked_path(project, f".agent-team/public-skill-installs/{tool}/{name}.pending.json")
+    for root in sorted(roots):
+        yield checked_path(project, f".agent-team/public-skill-installs/{root}/{name}.pending.json")
+
+
+def load_manifest(project, cli=None):
+    manifests = {}
+    for tool in AGENTS:
+        path = checked_path(project, f".agent-team/clis/{tool}/public-skills.json")
+        if path.exists():
+            manifests[tool] = path
+    legacy = checked_path(project, ".agent-team/public-skills.json")
+    if legacy.is_file():
+        old = json.loads(legacy.read_text(encoding="utf-8"))
+        if not isinstance(old, dict) or old.get("cli") not in AGENTS:
+            raise InstallError(f"Invalid legacy manifest: {legacy}")
+        manifests.setdefault(old["cli"], legacy)
+    if not manifests:
+        raise InstallError("No public-skills.json found in this project")
+    if cli is None:
+        if len(manifests) > 1:
+            raise InstallError("Multiple CLI packs found. Specify --cli " + " or ".join(sorted(manifests)))
+        cli = next(iter(manifests))
+    if cli not in manifests:
+        raise InstallError(f"No public-skills.json for {cli}")
+    path = manifests[cli]
     data = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(data, dict) or data.get("schema_version") != 1 or data.get("cli") not in AGENTS or not isinstance(data.get("skills"), list):
-        raise InstallError("Invalid public-skills manifest")
+    if (not isinstance(data, dict) or data.get("schema_version") != 1 or data.get("cli") != cli
+            or data.get("skill_dir", SKILL_ROOTS[cli]) != SKILL_ROOTS[cli]
+            or not isinstance(data.get("skills"), list)):
+        raise InstallError(f"Invalid public-skills manifest: {path}")
     names = set()
     for item in data["skills"]:
         if not isinstance(item, dict):
@@ -65,6 +97,10 @@ def load_manifest(project):
         if not isinstance(item.get("revision"), str) or not re.fullmatch(r"[a-f0-9]{40}", item["revision"]):
             raise InstallError(f"{name} needs a full pinned Git commit")
         checked_path(project, item.get("license_path", "LICENSE"))
+        if not isinstance(item.get("required_files", []), list):
+            raise InstallError(f"Invalid required_files for {name}")
+        for resource in item.get("required_files", []):
+            checked_path(project, resource)
         if not isinstance(item.get("license"), str) or not item["license"].strip():
             raise InstallError(f"Missing license metadata for {name}")
     return data
@@ -89,9 +125,9 @@ def upstream_license(item):
     return content
 
 
-def run(project, mode="list", only=None, yes=False):
+def run(project, mode="list", only=None, yes=False, cli=None):
     project = Path(project).resolve()
-    manifest = load_manifest(project)
+    manifest = load_manifest(project, cli)
     cli = manifest["cli"]
     items = manifest["skills"]
     if only:
@@ -104,20 +140,26 @@ def run(project, mode="list", only=None, yes=False):
     missing = []
     for item in items:
         target = checked_path(project, f"{SKILL_ROOTS[cli]}/{item['name']}")
-        pending = pending_path(project, cli, item["name"])
-        if pending.exists() and not pending.is_file():
-            raise InstallError(f"Expected an installation record file: {pending}")
-        if pending.exists() and target.exists():
-            raise InstallError(
-                f"Unfinished installation for {item['name']}: inspect and move aside "
-                f"the partial skill folder {target}, then rerun --install. "
-                f"Installation record: {pending}"
-            )
+        shared = checked_path(project, f".agents/skills/{item['name']}")
+        records = list(records_for(project, cli, item["name"]))
+        for pending in records:
+            if pending.exists() and not pending.is_file():
+                raise InstallError(f"Expected an installation record file: {pending}")
+            if pending.exists() and (target.exists() or shared.exists()):
+                raise InstallError(
+                    f"Unfinished installation for {item['name']}: inspect and move aside partial "
+                    f"output at {target} and {shared} before retrying. Installation record: {pending}"
+                )
         if target.exists():
-            if not target.is_dir() or not (target / "SKILL.md").is_file():
+            if not target.is_dir():
+                raise InstallError(f"Existing conflicting skill preserved: {target}")
+            skill = checked_path(target, "SKILL.md")
+            if not skill.is_file() or not skill.stat().st_size:
                 raise InstallError(f"Existing incomplete/conflicting skill preserved: {target}")
             print(f"{item['name']}: present; existing source/revision not verified, files preserved")
         else:
+            if shared.exists():
+                raise InstallError(f"Existing shared skill preserved: {shared}. Review it before installing {target}")
             missing.append((item, target))
             print(f"{item['name']}: missing (optional), {item['source']}@{item['revision']}")
     if mode == "list":
@@ -140,30 +182,38 @@ def run(project, mode="list", only=None, yes=False):
     match = re.fullmatch(r"v?(\d+)\.(\d+)\.(\d+)(?:[-+].*)?", version)
     if not match or tuple(map(int, match.groups())) < (22, 20, 0):
         raise InstallError(f"Node.js >=22.20 required; found {version}")
-    # Preflight every destination and fetch notices before invoking any installer.
-    for item, _ in missing:
-        checked_path(project, f".agents/skills/{item['name']}")
     licenses = [(item, target, upstream_license(item)) for item, target in missing]
     for item, target, license_text in licenses:
         # Keep this outside the installer's output so failures and interruptions
         # cannot turn a partial SKILL.md into an apparently pre-existing skill.
         pending = pending_path(project, cli, item["name"])
-        pending.parent.mkdir(parents=True, exist_ok=True)
-        pending.write_text(json.dumps({"cli": cli, "name": item["name"],
-                                       "source": item["source"], "revision": item["revision"]},
-                                      indent=2) + "\n", encoding="utf-8")
+        records = list(records_for(project, cli, item["name"]))
+        record = {"cli": cli, "name": item["name"], "source": item["source"], "revision": item["revision"]}
+        markers = {pending, pending_path(project, "codex", item["name"])}
+        for marker in sorted(markers):
+            marker.parent.mkdir(parents=True, exist_ok=True)
+            marker.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
         print(f"Installing {item['name']} with skills@{SKILLS_VERSION} into {project}", flush=True)
         result = subprocess.run(command_for(npx, cli, item, yes), cwd=project)
         if result.returncode:
             raise InstallError(f"Public skill installer failed for {item['name']} (exit {result.returncode}); inspect partial output before retrying")
-        checked_path(project, f"{SKILL_ROOTS[cli]}/{item['name']}/SKILL.md")
-        if not (target / "SKILL.md").is_file():
-            raise InstallError(f"Installer reported success but {target}/SKILL.md is missing")
-        notice = checked_path(project, f"{SKILL_ROOTS[cli]}/{item['name']}/UPSTREAM-LICENSE")
-        if notice.exists() and notice.read_bytes() != license_text:
-            raise InstallError(f"Existing upstream notice differs; preserved {notice}")
-        notice.write_bytes(license_text)
-        pending.unlink()
+        shared = checked_path(project, f".agents/skills/{item['name']}")
+        for folder in {target, shared}:
+            if folder != target and not folder.exists():
+                continue
+            root = folder.relative_to(project).as_posix()
+            for resource in ["SKILL.md", *item.get("required_files", [])]:
+                path = checked_path(project, f"{root}/{resource}")
+                if not path.is_file() or not path.stat().st_size:
+                    raise InstallError(f"Installer reported success but {path} is missing or empty")
+            notice = checked_path(project, f"{root}/UPSTREAM-LICENSE")
+            if notice.exists():
+                if notice.read_bytes() != license_text:
+                    raise InstallError(f"Existing upstream notice differs; preserved {notice}")
+            else:
+                notice.write_bytes(license_text)
+        for marker in records:
+            marker.unlink(missing_ok=True)
         print(f"{item['name']}: installed; restart/reload the CLI and verify skill discovery")
     return 0
 
@@ -171,7 +221,8 @@ def run(project, mode="list", only=None, yes=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     default_project = Path(__file__).resolve().parent.parent if Path(__file__).parent.name == ".agent-team" else Path.cwd()
-    parser.add_argument("--project", type=Path, default=default_project, help="Target project with .agent-team/public-skills.json")
+    parser.add_argument("--cli", choices=AGENTS, help="Required when more than one CLI pack is installed")
+    parser.add_argument("--project", type=Path, default=default_project, help="Target project containing KnitAgents metadata")
     parser.add_argument("--skill", dest="only", help="Limit to one declared public skill")
     modes = parser.add_mutually_exclusive_group()
     for mode in ("list", "check", "dry-run", "install"):

@@ -8,8 +8,10 @@
   ask workers not to delegate; this is a behavioral boundary, not sandboxing.
 - Check `/model`, `/status`, and `/tasks` for actual execution configuration.
   Aliases and environment/organization overrides can change the selected model.
-- Native offline validation: `claude plugin validate .claude/agents --strict`
-  and `claude plugin validate .claude/skills --strict`.
+- From the scaffold checkout, run `python3 scripts/verify_native.py --cli claude`
+  to compare the plugin validator's inventory with each expected roster. A bare
+  directory check can return success without listing any inspected resources.
+  Confirm project discovery separately in the running CLI.
 - Use subscription login via `claude auth login`; inspect `claude auth --help`
   for account-management commands in your installed version. API usage requires
   an intentional separate credential/provider setup.

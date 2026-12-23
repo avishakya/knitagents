@@ -8,6 +8,7 @@ or CNT-001; never reuse a completed ID. Each task uses the record below.
 ## Task record format
 
 - ID and phase:
+- Requirement IDs and phase criteria:
 - Objective:
 - Owner role:
 - Status: todo | in-progress | in-review | qa | accepted | done | blocked
@@ -17,6 +18,7 @@ or CNT-001; never reuse a completed ID. Each task uses the record below.
 - Verification expectations:
 - Result / changed files:
 - Checks and evidence (including unavailable checks):
+- Reviewed revision and working-file evidence:
 - QA findings and disposition:
 - PM acceptance decision:
 - Documentation reconciliation / justified no-docs-needed decision:

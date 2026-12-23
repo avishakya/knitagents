@@ -88,6 +88,60 @@ class PublicSkillTests(unittest.TestCase):
                 self.assertNotIn("shell", commands[-1][1])
                 self.assertEqual(self.run_helper(mode="check"), 0)
 
+    def test_select_cli_and_reject_wrong_manifest(self):
+        path = self.project / ".agent-team/clis/grok/public-skills.json"
+        path.parent.mkdir(parents=True)
+        path.write_text(json.dumps(dict(self.manifest, cli="grok", skills=[])))
+        with self.assertRaisesRegex(installer.InstallError, "--cli"):
+            self.run_helper()
+        self.assertEqual(self.run_helper(cli="claude", mode="check"), 1)
+        self.assertEqual(self.run_helper(cli="grok", mode="check"), 0)
+        path.write_text(json.dumps(self.manifest))
+        with self.assertRaises(installer.InstallError):
+            self.run_helper(cli="grok")
+
+    def test_shared_target_honors_legacy_and_current_pending_record(self):
+        self.manifest["cli"] = "grok"
+        self.save()
+        self.target().mkdir(parents=True)
+        (self.target() / "SKILL.md").write_text("partial")
+        for marker in (self.project / ".agent-team/public-skill-installs/codex/example-skill.pending.json",
+                       installer.pending_path(self.project, "codex", self.item["name"])):
+            marker.parent.mkdir(parents=True, exist_ok=True)
+            marker.write_text("{}")
+            with self.assertRaisesRegex(installer.InstallError, "Unfinished"):
+                self.run_helper(mode="check")
+            marker.unlink()
+
+    def test_shared_collision_prevents_claude_install_before_network(self):
+        target = self.project / ".agents/skills/example-skill"
+        target.mkdir(parents=True)
+        (target / "SKILL.md").write_text("custom")
+        with patch.object(installer, "upstream_license") as fetch:
+            with self.assertRaisesRegex(installer.InstallError, "shared skill"):
+                self.run_helper(mode="install")
+            fetch.assert_not_called()
+        self.assertEqual((target / "SKILL.md").read_text(), "custom")
+
+    def test_missing_support_file_keeps_install_pending(self):
+        self.item["required_files"] = ["scripts/search.py"]
+        self.save()
+
+        def process(command, **kwargs):
+            if command[0] == "node":
+                return subprocess.CompletedProcess(command, 0, stdout="v22.20.0")
+            self.target().mkdir(parents=True)
+            (self.target() / "SKILL.md").write_text("missing scripts")
+            return subprocess.CompletedProcess(command, 0)
+
+        with patch.object(installer.shutil, "which", side_effect=str), patch.object(
+                installer.subprocess, "run", side_effect=process), patch.object(
+                installer, "upstream_license", return_value=b"license"):
+            with self.assertRaisesRegex(installer.InstallError, "search.py"):
+                self.run_helper(mode="install")
+        with self.assertRaisesRegex(installer.InstallError, "Unfinished"):
+            self.run_helper(mode="check")
+
     def test_existing_skill_is_preserved_without_network_or_npm(self):
         self.target().mkdir(parents=True)
         skill = self.target() / "SKILL.md"

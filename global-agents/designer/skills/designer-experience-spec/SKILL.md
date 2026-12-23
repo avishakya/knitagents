@@ -23,5 +23,5 @@ proposals and the evidence behind them.
 
 For interface work, consult optional `ui-ux-pro-max` when installed and relevant.
 Use focused guidance within the project brief and stack. The generated project's
-`.agent-team/public-skills.json` identifies its source and installation information.
+`.agent-team/clis/<cli>/public-skills.json` identifies its source and installation information.
 If unavailable, continue with this workflow; do not install it automatically.

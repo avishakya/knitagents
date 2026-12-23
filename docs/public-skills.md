@@ -22,6 +22,10 @@ python3 .agent-team/install_public_skills.py --dry-run
 python3 .agent-team/install_public_skills.py --install
 ```
 
+With multiple packs installed add `--cli claude`, `--cli codex` or `--cli grok`
+to select a manifest. An existing single-CLI project can keep using its original
+flat manifest until migration. See the [upgrade steps](design.md#existing-projects-and-cli-switches).
+
 On Windows use `py -3` or `python`. To install only one declared dependency:
 
 ```sh
@@ -42,16 +46,17 @@ listing, checking and dry-run remain offline and do not need Node. Existing
 project-native skill folders are preserved and reported as present with source
 unverified; incomplete/conflicting folders produce an error instead of overwrite.
 
-Before starting an install, the helper writes a record under
-`.agent-team/public-skill-installs/<cli>/<skill>.pending.json`. It removes that
-record only after the installer succeeds, `SKILL.md` exists and the upstream
-license is retained. Failed or interrupted attempts keep the record. If a partial
+Each possible destination gets a record under
+`.agent-team/public-skill-installs/<skill-dir>/<skill>.pending.json`.
+Codex and Grok share the `.agents/skills` record. The helper also checks legacy
+per-CLI records. Claude preflights both native and shared destinations and
+preserves existing shared copies. Successful installation requires a nonempty
+`SKILL.md`, declared support files and `UPSTREAM-LICENSE` before cleanup. Failed or interrupted attempts keep the record. If a partial
 skill folder remains, subsequent commands report an unfinished installation;
 inspect and move that folder aside, then rerun `--install`. Review any canonical
-`.agents/skills/` copy and lockfile left by the upstream tool as well. An attempt
-that left no native skill folder can be retried directly. Pre-existing skills
+`.agents/skills/` copy and lockfile left by the upstream tool as well. Retry directly when all affected folders are absent. Pre-existing skills
 without an installation record remain preserved with their source unverified.
-Failures from older helper versions have no record and require manual inspection.
+Failures predating installation records require manual inspection.
 
 The helper selects only the manifest's CLI and skill names, uses copy mode rather
 than symlinks, and runs inside the target project. The upstream tool may write its
@@ -65,8 +70,9 @@ The pinned upstream license is retained as `UPSTREAM-LICENSE` inside each newly
 installed skill directory. The original skill files, data, scripts and resources
 are handled by the upstream skills CLI, not our restricted bundled-skill parser.
 After installation, restart/reload your CLI as needed and verify discovery.
-`--check` exits 1 for missing optional skills and 0 when the declared project-local
-folders exist; it does not certify source revision, behavior or global installs.
+`--check` exits 1 for missing optional skills, 2 for conflicts or invalid input and
+0 for present local skills. Existing copies are checked for a nonempty skill
+file. Their behavior, source revision and global installs remain unverified.
 
 | Target CLI | Public skill location used by this helper |
 |---|---|
@@ -82,7 +88,7 @@ native discovery; the helper only reports project-local presence.
 ## Agent behavior
 
 Public dependencies are optional. They are listed in generated instructions and
-`.agent-team/public-skills.json`, including `skill_dir`, pinned source, license and
+`.agent-team/clis/<cli>/public-skills.json`, including `skill_dir`, pinned source, license and
 consumer roles. Their names are deliberately omitted from Claude's preload list
 so missing optional files cannot cause preload failures. After installation, workers
 may invoke the installed skill through native discovery, or read its SKILL.md at
@@ -104,7 +110,8 @@ An upstream skill's own prerequisites and execution limits still apply.
 Definitions are keyed by the upstream skill's name, unique across the library,
 and distinct from bundled skill names. Fields are `source` (GitHub owner/repo),
 `revision` (full 40-character commit), `description`, `license` (identifier), and
-`license_path` (repository-relative text). Review the repository and its root
+`license_path` (repository-relative text). Use optional `required_files` for
+relative support files a fresh install must contain. Review the repository and its root
 license before selecting it. Do not vendor entire external repositories under a
 bundled skill: their YAML/resources and path assumptions may differ from ours.
 
@@ -128,5 +135,7 @@ References checked 2026-12-23:
 - [Skills source refs, copy mode and lockfiles](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)
 - [Skills supported agents/paths](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
 
-The helper's process/manifest behavior is tested with fixtures. No third-party
-skill or npm package was installed to establish live compatibility in this session.
+On 2026-12-23 a disposable web pack for each target passed an installation,
+presence check and repeat install with the pinned tool. The three lockfiles
+recorded the expected commit and copy mode. See [validation](validation.md)
+for the environment and limits of this check.

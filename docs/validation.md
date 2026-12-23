@@ -1,5 +1,86 @@
 # Validation results
 
+## Alpha reliability update, 2026-12-23
+
+Assessed the working tree based on `34196dc` on Linux with Python 3.14.4.
+This section supersedes earlier status snapshots below. The [baseline Actions
+run](https://github.com/avishakya/knitagents/actions/runs/51308167054) passed
+all four Ubuntu and Windows jobs with Python 3.11 and 3.14. The updated tree
+still needs its own hosted run.
+
+### Local verification
+
+- `python3 -m unittest discover -s tests -q` ran 64 cases. 63 passed and
+  the Windows batch case was skipped. Regression coverage includes ownership,
+  path collisions, interrupted replacement, prior dependency selection,
+  comparison without writes, metadata migration and shared install recovery.
+- Regenerated the 12 packs. The generator's `--check` reported zero changes.
+  Compared every pack to the in-memory renderer with `compare_project.py`.
+  All matched, including the distribution notices. The packs contain 117 role
+  assignments, 153 skill/resource copies and 60 checked reference paths.
+  All 19 maintained skills passed skill-creator's `quick_validate.py`.
+- `python3 scripts/verify_native.py --cli claude` used Claude Code 2.1.332
+  with a temporary plugin manifest. The strict validator enumerated the expected
+  39 agent and 43 skill entries across the four domains in `provides`.
+  This checks plugin inventory only. Bare directories returned an empty inventory.
+- `python3 scripts/verify_native.py --cli codex` used Codex CLI 0.179.0.
+  Debug startup context included each entry document and the 43 expected
+  skill paths. Neither command establishes effective model assignments.
+- Node 22.22.1 and npx installed UI UX Pro Max into separate disposable web
+  packs through the helper with `--install --yes`. Each target passed
+  `--check` and a repeat install preserved the existing skill. All three
+  lockfiles recorded copy mode and commit
+  `d18aea91eae076fc7259ac546a4774b6c2f25752`. Verified supporting scripts,
+  data and upstream license. No downloaded code was added to the scaffold.
+- The mobile outbox fixture reproduced its intentional queue-loss assertion.
+  The mobile and marketing fixtures have no live phase result yet.
+
+### Codex workflow evidence
+
+A disposable web project used Codex CLI 0.179.0 with ephemeral sessions,
+workspace-write sandbox and subagent tools enabled. Initialize created a plan
+and paused before implementation. The initial PM guessed the planning date
+incorrectly. The follow-up supplied the correct date and phase authorization.
+The shared workflow now requires a supplied or verified date.
+
+A fresh Resume session evaluated the [incoming page](../tests/fixtures/web-dev/settings.html).
+QA found a storage key mismatch against the fixture's plan, success feedback
+before the write and missing error recovery. The frontend specialist corrected
+the page. QA rechecked it with HTML inspection and Node VM storage stubs.
+A documenter delivered the guide. QA verified the guide against the reviewed
+page and the PM closed all five criteria, leaving export outside P1.
+The CLI emitted subagent activity. The reviewed and final SHA-256 values agreed.
+
+| Disposable file | SHA-256 |
+|---|---|
+| settings.html | `b406f236193d0b503934fbdafc260c3cf6562dc026f3a52fdd65fc58c9f00326` |
+| Settings guide | `3003b1bd970956a852ec1bd90b35369b5897e57ee720769c9b782a433534a6d1` |
+
+The PM requested gpt-6.2-sol at medium effort. Effective per-worker models,
+live browser persistence and assistive technology behavior were unverified.
+The workflow ran before the final date guidance and helper cleanup edits.
+
+A separate Codex Adopt session used the content-writing fixture with delegation
+disabled. It identified unsupported claims and labeled its review as self-review.
+A byte comparison confirmed preservation of the article, source memo and both
+staged and unstaged versions of an unrelated note. It stopped at planning.
+
+### Claude Code with a GLM plan
+
+On 2026-12-23 Claude Code 2.1.332 loaded the disposable web pack using user and
+project settings. Its startup event identified GLM-5.4 and the project-manager,
+QA, frontend and documenter roles. Restricted mode did not load the project
+manager. The normal initialization attempt produced no project records and was
+stopped. A minimal request with retries disabled returned HTTP 429 and reported
+the plan's seven-day usage limit. No paid overage or provider switch was used.
+Repeat the web exercise once capacity returns before claiming runtime coverage.
+
+Grok was unavailable. Cross-CLI runtime handoffs remain experimental.
+The offline suite verifies that all three same-domain packs can coexist without
+conflicting shared files. See [compatibility](compatibility.md) for scope.
+
+## Historical evidence
+
 Executed locally on 2026-12-23. Platform: Linux, Python 3.14.4.
 Installed CLIs: Claude Code 2.1.332 and Codex CLI 0.179.0. Grok is not installed.
 

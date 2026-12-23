@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><title>Reader settings</title>
+<form><label>Display name <input id="name"></label><button>Save</button>
+<output role="status"></output></form>
+<script>
+const field = document.querySelector("input");
+const message = document.querySelector("output");
+field.value = localStorage.getItem("name") || "";
+document.querySelector("form").onsubmit = event => {
+  event.preventDefault();
+  message.textContent = "Settings saved.";
+  localStorage.setItem("name", field.value);
+};
+</script></html>
