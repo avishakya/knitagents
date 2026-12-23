@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.coverage
+.env
+.env.*
+!.env.example
+/model-policies/local.json
+/claude/*/
+/codex/*/
+/grok/*/

@@ -1,0 +1,16 @@
+{
+  "name": "content-writing",
+  "title": "Content writing",
+  "agents": [
+    "project-manager",
+    "researcher",
+    "architect",
+    "qa",
+    "documenter",
+    "release-manager",
+    "content-strategist",
+    "writer",
+    "editor",
+    "fact-checker"
+  ]
+}

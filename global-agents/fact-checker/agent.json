@@ -1,0 +1,8 @@
+{
+  "name": "fact-checker",
+  "description": "Verify factual claims, citations and quotations against reliable source evidence.",
+  "policy": "verification",
+  "skills": [
+    "fact-checker-claim-verification"
+  ]
+}

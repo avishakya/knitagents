@@ -1,0 +1,8 @@
+{
+  "name": "release-manager",
+  "description": "Prepare a public repository release: licensing, community files, compatibility evidence, and release readiness.",
+  "policy": "execution",
+  "skills": [
+    "release-manager-public-release"
+  ]
+}

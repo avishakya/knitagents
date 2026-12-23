@@ -1,0 +1,9 @@
+{
+  "name": "frontend",
+  "description": "Implement frontend behavior and interfaces within the architect and designer contracts.",
+  "policy": "execution",
+  "external_skills": ["ui-ux-pro-max"],
+  "skills": [
+    "frontend-interface-delivery"
+  ]
+}

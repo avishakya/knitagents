@@ -1,0 +1,9 @@
+{
+  "ui-ux-pro-max": {
+    "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "revision": "d18aea91eae076fc7259ac546a4774b6c2f25752",
+    "description": "Design-system research and stack-specific UI/UX guidance for interface work.",
+    "license": "MIT",
+    "license_path": "LICENSE"
+  }
+}

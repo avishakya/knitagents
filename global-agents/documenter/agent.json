@@ -1,0 +1,8 @@
+{
+  "name": "documenter",
+  "description": "Reconcile durable project documentation with accepted work and adoption findings.",
+  "policy": "routine",
+  "skills": [
+    "documenter-reconcile-docs"
+  ]
+}

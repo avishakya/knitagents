@@ -1,0 +1,8 @@
+{
+  "name": "backend",
+  "description": "Implement backend services, data behavior and integrations against agreed contracts.",
+  "policy": "execution",
+  "skills": [
+    "backend-contract-delivery"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "account_mode": "subscription",
+  "clis": {
+    "codex": {
+      "agents": {
+        "documenter": {"model": null, "effort": null}
+      }
+    },
+    "claude": {
+      "agents": {
+        "researcher": {"model": "sonnet", "effort": "medium"}
+      }
+    }
+  }
+}

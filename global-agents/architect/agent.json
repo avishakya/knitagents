@@ -1,0 +1,8 @@
+{
+  "name": "architect",
+  "description": "Select and document system or operational architecture and resolve technical tradeoffs.",
+  "policy": "architecture",
+  "skills": [
+    "architect-system-design"
+  ]
+}

@@ -1,0 +1,3 @@
+# Digital marketing
+
+Researcher establishes business goals, audience evidence, budget and existing assets. Architect defines tool/channel integrations and measurement/data boundaries rather than inventing an application stack. Strategist defines campaign hypotheses; copywriter/designer produce assets; SEO and analytics specialists evaluate discoverability and measurement. QA checks claims, brand consistency, links, tracking and delivery criteria. Separate drafts and forecasts from published assets and observed results. Spend, outreach and publication require applicable authorization. Use MKT task IDs.

@@ -1,0 +1,8 @@
+{
+  "name": "qa",
+  "description": "Independently verify completed work against acceptance criteria and regression expectations.",
+  "policy": "verification",
+  "skills": [
+    "qa-acceptance-review"
+  ]
+}

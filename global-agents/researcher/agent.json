@@ -1,0 +1,9 @@
+{
+  "name": "researcher",
+  "description": "Discuss goals and investigate sources to establish evidence-based requirements.",
+  "policy": "routine",
+  "skills": [
+    "researcher-project-discovery",
+    "pm-project-intake"
+  ]
+}

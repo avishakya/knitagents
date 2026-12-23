@@ -1,0 +1,8 @@
+{
+  "name": "analytics-specialist",
+  "description": "Define and verify measurement, event tracking and evidence-based performance analysis.",
+  "policy": "execution",
+  "skills": [
+    "analytics-measurement-plan"
+  ]
+}

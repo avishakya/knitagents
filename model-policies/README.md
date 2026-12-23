@@ -1,0 +1,48 @@
+# Model and account policy
+
+`default.json` is the maintained shared policy. Copy `local.example.json` to
+`local.json` for ignored personal overrides, then regenerate. Dictionaries merge
+recursively; category settings are applied before agent-specific model/effort
+overrides. Allowed effort preferences are low, medium and high; null omits the
+setting. A null Claude model renders `inherit`. Never store credentials here.
+
+| Category | Typical roles | Claude | Codex | Effort |
+|---|---|---|---|---|
+| coordination | PM | sonnet | gpt-6.2-sol | medium |
+| architecture | architect | sonnet | gpt-6.2-sol | high |
+| execution | design/development/strategy/release-manager | sonnet | gpt-6.2-sol | medium |
+| verification | QA/editor/fact checker | sonnet | gpt-6.2-sol | medium |
+| routine | researcher/documenter/writer/copywriter | haiku | gpt-6.1-terra | low |
+
+Grok uses null model/effort for all categories, inheriting the session. Its
+per-role renderer is not verified; non-null overrides fail clearly. Change its
+session through the installed model picker or `grok --model <available-model>`.
+Consult the Grok setup guide for user-level reasoning configuration. This
+limitation is visible in generated capability metadata.
+
+These defaults prioritize moderate models and bounded context. They are not a
+benchmark or a guarantee of lowest total cost. Routine researcher work means
+collection/discovery; complex synthesis may need an explicit model override.
+QA and architecture retain more capable defaults to avoid cheap but unreliable
+acceptance decisions. No automatic premium escalation is implemented.
+
+`account_mode` accepts subscription (default) or api and records intent only.
+Authentication, active credentials, provider and billing remain the CLI's
+responsibility. Existing environment variables can select API usage despite
+subscription intent. Confirm the active account before executing a phase.
+
+Model names, alias resolutions, effort support and availability can change by
+version/provider/account. Check each selected model in the CLI before use. A
+bundled model catalog verifies client knowledge, not entitlement or price. The
+generator validates policy shape and supported adapter fields, not live accounts.
+If a selected model is unavailable or its effort is unsupported, explicitly
+adjust this policy instead of assuming a silent fallback. Native clients may
+still substitute models; record observed configuration and resolve cost conflicts.
+
+Sources checked 2026-12-23:
+
+- [Claude model configuration](https://code.claude.com/docs/en/model-config)
+- [Claude subagent configuration](https://code.claude.com/docs/en/sub-agents)
+- [Codex model guidance](https://learn.chatgpt.com/docs/models)
+- [Codex agent configuration](https://learn.chatgpt.com/docs/agent-configuration/subagents)
+- [Grok settings](https://docs.grok.com/build/settings/reference)

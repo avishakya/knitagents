@@ -1,0 +1,73 @@
+name: Bug report
+description: Report a reproducible generator, agent, skill, or compatibility problem.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For vulnerabilities, follow SECURITY.md and use GitHub private reporting.
+        Redact credentials, personal data, private prompts and project files.
+  - type: input
+    id: revision
+    attributes:
+      label: Scaffold version or commit
+      description: Include the source revision used to generate the pack.
+    validations:
+      required: true
+  - type: dropdown
+    id: cli
+    attributes:
+      label: Affected CLI
+      options:
+        - Generator only
+        - Claude Code
+        - Codex
+        - Grok Build
+        - Multiple CLIs
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, CLI name/version, and model/effort if relevant. Do not include account credentials.
+    validations:
+      required: true
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Project type
+      options:
+        - web-dev
+        - mobile-dev
+        - digital-marketing
+        - content-writing
+        - Multiple or not applicable
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps
+      description: Include the exact generation command and a minimal, non-private example. Explain whether this was Initialize, Adopt, Resume, or another workflow.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior
+      description: Separate the expected result from what you observed; include relevant file paths.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Redacted evidence
+      description: Include concise errors, checks run, and relevant results. Avoid raw private transcripts.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Public report review
+      options:
+        - label: I checked the report for credentials, personal data and private project material.
+          required: true

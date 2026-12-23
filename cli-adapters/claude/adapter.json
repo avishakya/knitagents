@@ -1,0 +1,7 @@
+{
+  "agent_dir": ".claude/agents",
+  "skill_dir": ".claude/skills",
+  "entry_file": "CLAUDE.md",
+  "extension": "md",
+  "capabilities": {"native_agents": true, "per_agent_model": true, "per_agent_effort": true, "account_verification": "manual"}
+}

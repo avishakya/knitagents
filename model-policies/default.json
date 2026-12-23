@@ -1,0 +1,35 @@
+{
+  "account_mode": "subscription",
+  "clis": {
+    "claude": {
+      "categories": {
+        "coordination": {"model": "sonnet", "effort": "medium"},
+        "architecture": {"model": "sonnet", "effort": "high"},
+        "execution": {"model": "sonnet", "effort": "medium"},
+        "verification": {"model": "sonnet", "effort": "medium"},
+        "routine": {"model": "haiku", "effort": "low"}
+      },
+      "agents": {}
+    },
+    "codex": {
+      "categories": {
+        "coordination": {"model": "gpt-6.2-sol", "effort": "medium"},
+        "architecture": {"model": "gpt-6.2-sol", "effort": "high"},
+        "execution": {"model": "gpt-6.2-sol", "effort": "medium"},
+        "verification": {"model": "gpt-6.2-sol", "effort": "medium"},
+        "routine": {"model": "gpt-6.1-terra", "effort": "low"}
+      },
+      "agents": {}
+    },
+    "grok": {
+      "categories": {
+        "coordination": {"model": null, "effort": null},
+        "architecture": {"model": null, "effort": null},
+        "execution": {"model": null, "effort": null},
+        "verification": {"model": null, "effort": null},
+        "routine": {"model": null, "effort": null}
+      },
+      "agents": {}
+    }
+  }
+}

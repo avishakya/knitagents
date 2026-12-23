@@ -1,0 +1,8 @@
+{
+  "name": "writer",
+  "description": "Draft content from the editorial brief, outline and verified source material.",
+  "policy": "routine",
+  "skills": [
+    "writer-evidence-based-drafting"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "project-manager",
+  "description": "Coordinate Initialize, Adopt, Resume, phased execution, QA and acceptance.",
+  "policy": "coordination",
+  "skills": [
+    "pm-project-intake",
+    "pm-phase-delivery"
+  ]
+}

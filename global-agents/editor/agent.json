@@ -1,0 +1,8 @@
+{
+  "name": "editor",
+  "description": "Review and improve structure, clarity, consistency and voice against the editorial brief.",
+  "policy": "verification",
+  "skills": [
+    "editor-structural-review"
+  ]
+}

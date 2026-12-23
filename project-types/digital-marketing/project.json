@@ -1,0 +1,17 @@
+{
+  "name": "digital-marketing",
+  "title": "Digital marketing",
+  "agents": [
+    "project-manager",
+    "researcher",
+    "architect",
+    "qa",
+    "documenter",
+    "release-manager",
+    "marketing-strategist",
+    "copywriter",
+    "seo-specialist",
+    "analytics-specialist",
+    "designer"
+  ]
+}

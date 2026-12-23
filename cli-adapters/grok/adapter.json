@@ -1,0 +1,7 @@
+{
+  "agent_dir": ".grok/agents",
+  "skill_dir": ".grok/skills",
+  "entry_file": "AGENTS.md",
+  "extension": "md",
+  "capabilities": {"native_agents": true, "per_agent_model": false, "per_agent_effort": false, "account_verification": "manual"}
+}

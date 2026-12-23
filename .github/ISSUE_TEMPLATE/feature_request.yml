@@ -1,0 +1,28 @@
+name: Feature request
+description: Propose an agent, skill, adapter, or workflow improvement.
+title: "[Feature] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or desired outcome
+      description: Explain who needs this and give a concrete example.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe the user-visible result and the affected CLIs, project types, agents or skills.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and constraints
+      description: Include portability, maintenance, dependencies, cost or permission considerations where relevant.
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: How could this be verified?
+      description: Suggest observable acceptance criteria rather than only prompt wording.

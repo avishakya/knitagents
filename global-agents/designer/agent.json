@@ -1,0 +1,9 @@
+{
+  "name": "designer",
+  "description": "Define user journeys, interface/content experience and accessible visual specifications.",
+  "policy": "execution",
+  "external_skills": ["ui-ux-pro-max"],
+  "skills": [
+    "designer-experience-spec"
+  ]
+}

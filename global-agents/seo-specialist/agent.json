@@ -1,0 +1,8 @@
+{
+  "name": "seo-specialist",
+  "description": "Assess search intent, discoverability and technical/content SEO requirements.",
+  "policy": "execution",
+  "skills": [
+    "seo-discoverability-review"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "web-dev",
+  "title": "Web development",
+  "agents": [
+    "project-manager",
+    "researcher",
+    "architect",
+    "qa",
+    "documenter",
+    "release-manager",
+    "designer",
+    "frontend",
+    "backend"
+  ]
+}
