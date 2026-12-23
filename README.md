@@ -204,6 +204,9 @@ independent review, uninterrupted operation, model availability or spending limi
 
 ## Community and license
 
+See the [brand guidelines](docs/brand-guidelines.md) and
+[logo assets](assets/brand/README.md) for the KnitAgents identity and reusable sizes.
+
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before proposing changes and follow the
 [code of conduct](CODE_OF_CONDUCT.md). Report vulnerabilities using
 [SECURITY.md](SECURITY.md); never include secret values or private transcripts in

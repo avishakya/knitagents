@@ -1,0 +1,217 @@
+{
+  "assets": [
+    {
+      "path": "assets/brand/masters/knitagents-logo-textured.png",
+      "variant": "textured",
+      "width": 1024,
+      "height": 1024,
+      "usage": "Unmodified supplied master",
+      "sha256": "814a8551795c37f7a2ff7ebad8b15086a7695017bfbd70beb99a7f31df62b6a4"
+    },
+    {
+      "path": "assets/brand/png/knitagents-logo-textured-64.png",
+      "variant": "textured",
+      "width": 64,
+      "height": 64,
+      "usage": "Transparent square logo",
+      "sha256": "7fd274a4c2945a98f10ad3f5aaeedd7c1363e2ed38210701363eb4cfbb1ee472"
+    },
+    {
+      "path": "assets/brand/png/knitagents-logo-textured-128.png",
+      "variant": "textured",
+      "width": 128,
+      "height": 128,
+      "usage": "Transparent square logo",
+      "sha256": "0c59c3093616c47206407111e5a6e12bad80808656a574f19b9c312279e11e3f"
+    },
+    {
+      "path": "assets/brand/png/knitagents-logo-textured-180.png",
+      "variant": "textured",
+      "width": 180,
+      "height": 180,
+      "usage": "Transparent square logo",
+      "sha256": "9e8c41320f0234e9e05b7585f24ab8ed762f84307f7da57284fb50de213e9a6c"
+    },
+    {
+      "path": "assets/brand/png/knitagents-logo-textured-192.png",
+      "variant": "textured",
+      "width": 192,
+      "height": 192,
+      "usage": "Transparent square logo",
+      "sha256": "fa6800c3c9f80439c0f11ec5a59a2da8474057d6dc83c4e5efac83625033dc0e"
+    },
+    {
+      "path": "assets/brand/png/knitagents-logo-textured-256.png",
+      "variant": "textured",
+      "width": 256,
+      "height": 256,
+      "usage": "Transparent square logo",
+      "sha256": "e9e60675ec079d692907af286353ee8f5cabf617377ee07ce5b12abc9943db9e"
+    },
+    {
+      "path": "assets/brand/png/knitagents-logo-textured-400.png",
+      "variant": "textured",
+      "width": 400,
+      "height": 400,
+      "usage": "Transparent square logo",
+      "sha256": "ffb7c4de643f360ba6fac1c46df59ca7a77ef1ef8588d49464a62eed7fbb7566"
+    },
+    {
+      "path": "assets/brand/png/knitagents-logo-textured-512.png",
+      "variant": "textured",
+      "width": 512,
+      "height": 512,
+      "usage": "Transparent square logo",
+      "sha256": "c6cfe6eb58a38d04b3cbfeb7748f6ccad9f7ac4cc9661bc394c63ae9d74cb185"
+    },
+    {
+      "path": "assets/brand/png/knitagents-logo-textured-1024.png",
+      "variant": "textured",
+      "width": 1024,
+      "height": 1024,
+      "usage": "Transparent square logo",
+      "sha256": "3c55231a6c0f826ac7a5cfae270f47e7736e292e8501fa7f3e4188876c3034ca"
+    },
+    {
+      "path": "assets/brand/icons/apple-touch-icon-light-180.png",
+      "variant": "textured",
+      "width": 180,
+      "height": 180,
+      "usage": "Opaque touch icon; 20px source-canvas inset",
+      "sha256": "06b03fd85d80a4d5cd83a77eb695054ce6cdea33a74e75d95635b7d27dfb6baa"
+    },
+    {
+      "path": "assets/brand/icons/apple-touch-icon-dark-180.png",
+      "variant": "textured",
+      "width": 180,
+      "height": 180,
+      "usage": "Opaque touch icon; 20px source-canvas inset",
+      "sha256": "6a0c930e580181eaa68a062cfd6b3b129a0398ccbc1411967081d408a7279fcd"
+    },
+    {
+      "path": "assets/brand/social/knitagents-logo-canvas-light-1280x640.png",
+      "variant": "textured",
+      "width": 1280,
+      "height": 640,
+      "usage": "Logo-only social canvas; 256px tile, no text",
+      "sha256": "db0967910bd63cbfab3a039dbf9f3489d47e577cc453dd13b3c9b78bdd6825e0"
+    },
+    {
+      "path": "assets/brand/social/knitagents-logo-canvas-dark-1280x640.png",
+      "variant": "textured",
+      "width": 1280,
+      "height": 640,
+      "usage": "Logo-only social canvas; 256px tile, no text",
+      "sha256": "b92617ad41ef8ab6ced1dc9fcdd0c1576256525a2e49f1ff55f0f7b923ee44bc"
+    },
+    {
+      "path": "assets/brand/masters/knitagents-logo-simplified.png",
+      "variant": "simplified",
+      "width": 1024,
+      "height": 1024,
+      "usage": "Unmodified supplied master",
+      "sha256": "eeacb0a607750201d6675cf312ca888301fc4dcb6417cbbfb4f3bd772bcfd549"
+    },
+    {
+      "path": "assets/brand/png/knitagents-logo-simplified-16.png",
+      "variant": "simplified",
+      "width": 16,
+      "height": 16,
+      "usage": "Transparent square logo",
+      "sha256": "1be92ae747f19f7e27f8eee62bea282081d890b16339829f46425cfd9a0f1301"
+    },
+    {
+      "path": "assets/brand/png/knitagents-logo-simplified-32.png",
+      "variant": "simplified",
+      "width": 32,
+      "height": 32,
+      "usage": "Transparent square logo",
+      "sha256": "77378921449011afa1c47759182c8c5b4bd97636bbbf18e1c38b8dc18c2c174c"
+    },
+    {
+      "path": "assets/brand/png/knitagents-logo-simplified-48.png",
+      "variant": "simplified",
+      "width": 48,
+      "height": 48,
+      "usage": "Transparent square logo",
+      "sha256": "2e66609cf69c87854dc401b42afaf552d2c3a48447acca105e4b7e00909e35aa"
+    },
+    {
+      "path": "assets/brand/png/knitagents-logo-simplified-64.png",
+      "variant": "simplified",
+      "width": 64,
+      "height": 64,
+      "usage": "Transparent square logo",
+      "sha256": "9184d40fde2362c1b20b05035d2b27edc129bfdd0beaa9eea92d8b0ad9d18a36"
+    },
+    {
+      "path": "assets/brand/png/knitagents-logo-simplified-128.png",
+      "variant": "simplified",
+      "width": 128,
+      "height": 128,
+      "usage": "Transparent square logo",
+      "sha256": "5d07b5ca6a6e933a4092b9463e3feff559fac072c8b9d55f12baabefb701e3d0"
+    },
+    {
+      "path": "assets/brand/png/knitagents-logo-simplified-180.png",
+      "variant": "simplified",
+      "width": 180,
+      "height": 180,
+      "usage": "Transparent square logo",
+      "sha256": "e539863126603f2cc7cde7c4cbf24d7d436b2c514a03d28025b9764b98aa19a1"
+    },
+    {
+      "path": "assets/brand/png/knitagents-logo-simplified-192.png",
+      "variant": "simplified",
+      "width": 192,
+      "height": 192,
+      "usage": "Transparent square logo",
+      "sha256": "be490f0ee1d30d42c1da6c582799cdb3ebdf26fb63fbc3315d421eef0b45e45b"
+    },
+    {
+      "path": "assets/brand/png/knitagents-logo-simplified-256.png",
+      "variant": "simplified",
+      "width": 256,
+      "height": 256,
+      "usage": "Transparent square logo",
+      "sha256": "22bd361e9b77e6a232fbfe8e427bf490fe8284b698535a46296f5ce0573ad456"
+    },
+    {
+      "path": "assets/brand/png/knitagents-logo-simplified-400.png",
+      "variant": "simplified",
+      "width": 400,
+      "height": 400,
+      "usage": "Transparent square logo",
+      "sha256": "64d6108c0c266426d9f935247ad95d78b02b516ae47100a318c144b6cdf8a782"
+    },
+    {
+      "path": "assets/brand/png/knitagents-logo-simplified-512.png",
+      "variant": "simplified",
+      "width": 512,
+      "height": 512,
+      "usage": "Transparent square logo",
+      "sha256": "b7949426b14b2536485198952455e0b29ed76ca102b0a54aa54727df74ed6795"
+    },
+    {
+      "path": "assets/brand/png/knitagents-logo-simplified-1024.png",
+      "variant": "simplified",
+      "width": 1024,
+      "height": 1024,
+      "usage": "Transparent square logo",
+      "sha256": "4a7b2a36a95c76f94dc43e0f4286f85c22851f09e520e07040afced9512058af"
+    },
+    {
+      "path": "assets/brand/icons/favicon.ico",
+      "variant": "simplified",
+      "width": 48,
+      "height": 48,
+      "usage": "ICO with 16, 32 and 48px frames",
+      "sha256": "c8f7cc9eeb6ca5f9d4c36282e391cdd556c283fba24b747a35a2e38d69b2efdb",
+      "frames": [
+        16,
+        32,
+        48
+      ]
+    }
+  ]
+}
