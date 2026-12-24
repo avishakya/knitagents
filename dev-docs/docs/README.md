@@ -6,6 +6,7 @@ These maintained documents describe the scaffold:
 - [Design and source contracts](../../docs/design.md)
 - [Brand guidelines and logo usage](../../docs/brand-guidelines.md)
 - [Logo assets and export instructions](../../assets/brand/README.md)
+- [GitHub Pages website plan](../../docs/github-pages-plan.md)
 - [CLI/platform compatibility](../../docs/compatibility.md)
 - [Validation evidence](../../docs/validation.md)
 - [Live acceptance scenarios](../../docs/acceptance.md)

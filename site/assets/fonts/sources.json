@@ -1,0 +1,14 @@
+[
+  {
+    "family": "Plus Jakarta Sans",
+    "file": "plus-jakarta-sans-latin.woff2",
+    "source": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2",
+    "license_source": "https://raw.githubusercontent.com/google/fonts/main/ofl/plusjakartasans/OFL.txt"
+  },
+  {
+    "family": "Inter",
+    "file": "inter-latin.woff2",
+    "source": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+    "license_source": "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/OFL.txt"
+  }
+]

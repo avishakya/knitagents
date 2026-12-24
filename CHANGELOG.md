@@ -8,6 +8,11 @@ is claimed. The project name is **KnitAgents** with the tagline
 
 ### Added
 
+- Branded static GitHub Pages landing site (`site/`), stdlib staging and check
+  scripts (`scripts/build_site.py`, `scripts/check_site.py`), site unit tests,
+  self-hosted OFL 1.1 fonts, 1280×640 social card, and a pinned GitHub Pages
+  Actions workflow (`.github/workflows/pages.yml`). Verified locally; hosted
+  publication is pending.
 - Read-only project comparison with text and JSON output, per-CLI metadata,
   disposable acceptance fixtures and optional native validation commands.
 

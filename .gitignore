@@ -9,3 +9,6 @@ __pycache__/
 /claude/*/
 /codex/*/
 /grok/*/
+/_site/
+/output/playwright/
+/.playwright-cli/

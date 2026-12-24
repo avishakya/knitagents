@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- Source for social-card.png. Render at 1280 x 640; not staged as a web page. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>KnitAgents social card</title>
+    <link rel="icon" href="assets/favicon.ico">
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      html,
+      body {
+        width: 1280px;
+        height: 640px;
+        overflow: hidden;
+      }
+      body {
+        position: relative;
+        padding: 68px 80px;
+        background: #0f172a;
+      }
+      .card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .card-top .wordmark {
+        font-size: 34px;
+      }
+      .card-top p {
+        font-size: 15px;
+        color: #a5b2c7;
+      }
+      .card-content {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        align-items: center;
+        margin-top: 58px;
+      }
+      .card-content h1 {
+        font-size: 58px;
+        line-height: 1.2;
+        letter-spacing: -0.055em;
+      }
+      .card-content p {
+        margin-top: 24px;
+        font-size: 20px;
+        max-width: 600px;
+        line-height: 1.7;
+      }
+      .card-content img {
+        width: 360px;
+        height: 360px;
+        margin-top: -25px;
+      }
+      .card-bottom {
+        position: absolute;
+        bottom: 54px;
+        left: 80px;
+        right: 80px;
+        display: flex;
+        justify-content: space-between;
+        border-top: 1px solid #334155;
+        padding-top: 20px;
+        font-size: 15px;
+        color: #a5b2c7;
+      }
+      .card-bottom span:last-child {
+        color: #67d8ed;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card-top">
+      <div class="wordmark">
+        Knit<span class="wordmark-accent">Agents</span>
+      </div>
+      <p>One maintained source. Your CLI.</p>
+    </div>
+    <div class="card-content">
+      <div>
+        <h1>Specialized agents.<br />One close-knit team.</h1>
+        <p>
+          Standalone AI teams with shared project memory.<br />Maintain once.
+          Generate. Get to work.
+        </p>
+      </div>
+      <img src="assets/logo-textured-512.png" alt="" width="360" height="360" />
+    </div>
+    <div class="card-bottom">
+      <span>Claude Code &nbsp; / &nbsp; Codex &nbsp; / &nbsp; Grok Build</span
+      ><span>github.com/avishakya/knitagents</span>
+    </div>
+  </body>
+</html>

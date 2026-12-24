@@ -1,5 +1,46 @@
 # Validation results
 
+## GitHub Pages website verification, 2026-12-24
+
+Assessed the local working tree on Linux with Python 3.14.4 and Playwright CLI
+against a local HTTP server mounting `_site/` under `/knitagents/` with
+GitHub Pages-style `404.html` handling.
+
+- `python3 scripts/build_site.py` staged `_site/` for
+  `https://avishakya.github.io/knitagents/` (12 packs, 18 roles, 19 skills,
+  4 project types; ~540 KB total artifact including social card and touch icon,
+  ~318 KB uncompressed initial page assets).
+- `python3 scripts/check_site.py` passed: verified internal resources, anchors,
+  repository `blob/main/` and `tree/main/` links, CSS asset references,
+  1280×640 PNG social card, canonical/sitemap/robots agreement, `.nojekyll`,
+  OFL 1.1 font licenses, and `LICENSE.txt`.
+- `python3 -m unittest discover -s tests -v` ran 69 cases (68 passed, 1 Windows
+  batch test skipped), including 5 site staging/security tests in
+  `tests/test_site.py` using explicit UTF-8 I/O for cross-platform CI.
+- Playwright browser checks under `/knitagents/` verified:
+  - Zero failed asset requests; both self-hosted variable fonts
+    (`Plus Jakarta Sans`, `Inter`) and logo assets loaded cleanly.
+  - Zero horizontal overflow at `1440px`, `768px`, `720px` (200% zoom
+    equivalent), and `360px`; reduced-motion media query switches smooth scroll
+    to `auto`; key text and button controls meet WCAG AA contrast (4.85:1 to
+    17.06:1).
+  - All 12 CLI × project-type combinations update command, setup snippet,
+    output/README paths, adapter setup link, team summary, synced dropdowns,
+    and role roster (with `release-manager` labeled on demand).
+  - Clipboard success updates button state and live status region; clipboard
+    rejection announces fallback guidance and selects the command text.
+  - With JavaScript disabled at `360px`, enhanced controls stay hidden and the
+    default Codex + Web development command, paths, and 9-role roster remain
+    readable with zero overflow.
+  - Unknown nested paths (`/knitagents/nonexistent/deep/page`) return HTTP 404
+    with styled `404.html`, working base-path CSS/favicon, and a link back to
+    `/knitagents/`.
+- Third-party notices in `THIRD_PARTY_NOTICES.md` were updated for the
+  self-hosted OFL 1.1 fonts and GitHub Pages Actions, and all 12 packs were
+  regenerated cleanly (`generate_agent_files.py --check` reported zero diffs).
+- Hosted deployment (P5) and hosted Actions runs on `.github/workflows/pages.yml`
+  have not yet been executed.
+
 ## Alpha reliability update, 2026-12-23
 
 Assessed the working tree based on `34196dc` on Linux with Python 3.14.4.

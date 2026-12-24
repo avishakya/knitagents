@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{TITLE}}</title>
+    <meta name="description" content="{{DESCRIPTION}}" />
+    <meta name="theme-color" content="#0F172A" />
+    <link rel="canonical" href="{{SITE_URL}}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="KnitAgents" />
+    <meta property="og:title" content="{{TITLE}}" />
+    <meta property="og:description" content="{{DESCRIPTION}}" />
+    <meta property="og:url" content="{{SITE_URL}}" />
+    <meta property="og:image" content="{{SITE_URL}}assets/social-card.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta
+      property="og:image:alt"
+      content="KnitAgents. Specialized agents. One close-knit team."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/favicon.ico" sizes="any" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="assets/logo-simplified-32.png"
+      sizes="32x32"
+    />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      href="assets/fonts/plus-jakarta-sans-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="wordmark" href="#" aria-label="KnitAgents home"
+          ><img
+            src="assets/logo-simplified-64.png"
+            width="44"
+            height="44"
+            alt=""
+          /><span>Knit<span class="wordmark-accent">Agents</span></span></a
+        >
+        <nav aria-label="Main navigation">
+          <a href="#how-it-works">How it works</a><a href="#team">The team</a
+          ><a href="#documentation">Docs</a>
+        </nav>
+        <a class="header-github" href="https://github.com/avishakya/knitagents"
+          ><svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.82c.85 0 1.7.11 2.5.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.58 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"
+            /></svg
+          ><span>View on GitHub</span></a
+        >
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero container" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <a class="release-note" href="#compatibility"
+            ><span class="status-dot"></span>Open source · Alpha in
+            preparation<svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <path d="m9 5 7 7-7 7" /></svg
+          ></a>
+          <h1 id="hero-title">Specialized agents. <br />One close-knit team.</h1>
+          <p class="hero-description">
+            Maintain your AI roles once. Generate a team for your CLI, with
+            shared project memory and a workflow that keeps every thread
+            connected.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#get-started"
+              >Get started <span aria-hidden="true">↗</span></a
+            ><a class="text-link" href="#how-it-works"
+              >See how it works <span aria-hidden="true">↓</span></a
+            >
+          </div>
+          <p class="hero-footnote">
+            Python 3.11+ <span aria-hidden="true">/</span> No packages needed to
+            generate <span aria-hidden="true">/</span> MIT
+          </p>
+        </div>
+        <div
+          class="hero-visual"
+          aria-label="A maintained source library becomes a team for your CLI"
+        >
+          <div class="yarn-scene">
+            <div class="orbit orbit-one" aria-hidden="true"></div>
+            <div class="orbit orbit-two" aria-hidden="true"></div>
+            <span class="source-label">One maintained source</span>
+            <img
+              class="hero-logo"
+              src="assets/logo-textured-512.png"
+              width="280"
+              height="280"
+              alt="KnitAgents yarn ball with a single outgoing strand"
+              fetchpriority="high"
+            />
+            <span class="role-tag tag-pm"
+              ><span class="tiny-dot"></span>project-manager</span
+            >
+            <span class="role-tag tag-qa"
+              ><span class="tiny-dot"></span>qa</span
+            >
+            <span class="role-tag tag-dev"
+              ><span class="tiny-dot"></span>frontend</span
+            >
+          </div>
+          <div class="source-caption">
+            <span class="line" aria-hidden="true"></span>Your roles. Your CLI.
+            One shared context.<span class="line" aria-hidden="true"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="container pack-section" aria-labelledby="pack-title">
+        <div class="pack-builder">
+          <div class="builder-intro">
+            <div class="section-kicker">
+              <span class="tiny-dot"></span> Your starting thread
+            </div>
+            <h2 id="pack-title">A team that fits <br />your project.</h2>
+            <p>
+              Choose your tools. Preview the command. <br />Generate the pack
+              locally.
+            </p>
+            <span class="builder-count"
+              >{{PACK_COUNT}} packs · one source library</span
+            >
+          </div>
+          <div class="builder-main">
+            <div class="builder-controls" data-enhanced hidden>
+              <fieldset class="cli-options">
+                <legend class="sr-only">Choose your CLI</legend>
+                <label
+                  ><input type="radio" name="cli" value="claude" /><span
+                    >Claude Code</span
+                  ></label
+                >
+                <label
+                  ><input type="radio" name="cli" value="codex" checked /><span
+                    >Codex</span
+                  ></label
+                >
+                <label
+                  ><input type="radio" name="cli" value="grok" /><span
+                    >Grok Build</span
+                  ></label
+                >
+              </fieldset>
+              <div class="project-field">
+                <label for="project-select">Project</label
+                ><select id="project-select">
+                  {{PROJECT_OPTIONS}}
+                </select>
+              </div>
+            </div>
+            <div class="terminal">
+              <div class="terminal-heading">
+                <div>
+                  <span class="terminal-dot" aria-hidden="true"></span>Generate
+                  a pack
+                </div>
+                <span>local terminal</span>
+              </div>
+              <div class="terminal-command">
+                <span class="prompt-symbol" aria-hidden="true">$</span>
+                <pre
+                  tabindex="0"
+                  aria-label="Generation command"
+                ><code id="pack-command">python3 scripts/generate_agent_files.py --cli codex --project-type web-dev</code></pre>
+                <button
+                  class="copy-button"
+                  type="button"
+                  data-copy="pack-command"
+                  aria-label="Copy generation command"
+                  hidden
+                >
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    aria-hidden="true"
+                  >
+                    <rect x="8" y="8" width="12" height="13" rx="2" />
+                    <path
+                      d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"
+                    /></svg
+                  ><span>Copy</span>
+                </button>
+              </div>
+              <div class="terminal-output">
+                <span aria-hidden="true">↳</span
+                ><span
+                  >Output
+                  <code id="output-path">codex/web-dev/project/</code></span
+                ><a
+                  id="setup-link"
+                  href="https://github.com/avishakya/knitagents/blob/main/cli-adapters/codex/setup.md"
+                  >Setup guide <span aria-hidden="true">↗</span></a
+                >
+              </div>
+            </div>
+            <p class="builder-note">
+              Run after cloning the repository.
+              <a href="#get-started">First time here? Start with setup.</a>
+            </p>
+            <p
+              class="copy-status"
+              id="copy-status"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </div>
+        </div>
+        <div class="library-facts">
+          <span><strong>{{ROLE_COUNT}}</strong> specialized roles</span
+          ><span><strong>{{SKILL_COUNT}}</strong> focused skills</span
+          ><span><strong>{{PROJECT_COUNT}}</strong> project types</span
+          ><span>Shared memory, kept in <strong>Git</strong></span>
+        </div>
+      </section>
+
+      <section
+        class="container section workflow-section"
+        id="how-it-works"
+        aria-labelledby="workflow-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">From source to shared progress</p>
+            <h2 id="workflow-title">
+              Keep the team in sync. <br />Keep the work moving.
+            </h2>
+          </div>
+          <p>
+            Specialized roles, a project manager to coordinate, and durable
+            records that travel with your project.
+          </p>
+        </div>
+        <ol class="workflow">
+          <li>
+            <span class="step-number">01</span>
+            <h3>Maintain once</h3>
+            <p>
+              Keep roles, skills, and project types in a single source library.
+            </p>
+            <code>global-agents/</code>
+          </li>
+          <li>
+            <span class="step-number">02</span>
+            <h3>Generate a pack</h3>
+            <p>Compile the right team into native files for your chosen CLI.</p>
+            <code>--cli codex</code>
+          </li>
+          <li>
+            <span class="step-number">03</span>
+            <h3>Make it your project</h3>
+            <p>
+              Review and copy the pack. Merge existing configuration and
+              records.
+            </p>
+            <code>project/ → your project</code>
+          </li>
+          <li>
+            <span class="step-number">04</span>
+            <h3>Authorize a phase</h3>
+            <p>
+              Review the plan. Let the PM coordinate delivery, QA, and
+              documentation.
+            </p>
+            <code>Start P1</code>
+          </li>
+        </ol>
+        <div class="memory-note">
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+            <path d="M8 3v12a4 4 0 0 0 4 4h4M8 9h8" />
+            <circle cx="8" cy="3" r="2" />
+            <circle cx="18" cy="9" r="2" />
+            <circle cx="18" cy="19" r="2" />
+          </svg>
+          <p>
+            Context lives in your project files. Commit plans, decisions, and
+            progress to Git. Resume from records when you return.
+          </p>
+          <a
+            href="https://github.com/avishakya/knitagents#shared-project-memory"
+            >About project memory <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </section>
+
+      <section
+        class="team-section section"
+        id="team"
+        aria-labelledby="team-title"
+      >
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Different roles. Shared direction.</p>
+              <h2 id="team-title">Meet your project team.</h2>
+            </div>
+            <p>
+              A common coordination layer, with specialists selected for the
+              work. Every role has a clear responsibility.
+            </p>
+          </div>
+          <div class="team-toolbar">
+            <div class="team-project-field" data-enhanced hidden>
+              <label for="team-project">Explore a team</label
+              ><select id="team-project">
+                {{PROJECT_OPTIONS}}
+              </select>
+            </div>
+            <p id="team-summary">
+              Web development · {{DEFAULT_TEAM_COUNT}} roles, including an
+              on-demand release-manager
+            </p>
+          </div>
+          <ul class="role-grid" id="role-list">
+            {{DEFAULT_ROSTER}}
+          </ul>
+          <p class="team-note">
+            One active PM coordinates each project. Role availability does not
+            imply simultaneous execution.
+            <a
+              href="https://github.com/avishakya/knitagents/tree/main/global-agents"
+              >Explore role definitions <span aria-hidden="true">↗</span></a
+            >
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="container section setup-section"
+        id="get-started"
+        aria-labelledby="setup-title"
+      >
+        <div class="setup-intro">
+          <p class="section-kicker">A few commands. A shared starting point.</p>
+          <h2 id="setup-title">Put your first <br />team to work.</h2>
+          <p>
+            You’ll need Python 3.11+ to generate a pack. Install and
+            authenticate your chosen CLI separately.
+          </p>
+          <p>
+            On Windows, use <code>py -3</code> or <code>python</code> in place
+            of <code>python3</code>.
+          </p>
+          <a
+            class="text-link"
+            href="https://github.com/avishakya/knitagents#first-project-example"
+            >Read the full setup guide <span aria-hidden="true">↗</span></a
+          >
+        </div>
+        <div class="setup-steps">
+          <div class="setup-step">
+            <span class="setup-number">1</span>
+            <div>
+              <h3>Clone and generate</h3>
+              <p>The example follows your CLI and project selection above.</p>
+              <div class="setup-code">
+                <pre
+                  tabindex="0"
+                  aria-label="Clone and generate commands"
+                ><code id="setup-command">git clone https://github.com/avishakya/knitagents.git
+cd knitagents
+python3 scripts/generate_agent_files.py --cli codex --project-type web-dev</code></pre>
+                <button
+                  type="button"
+                  class="copy-button"
+                  data-copy="setup-command"
+                  aria-label="Copy setup commands"
+                  hidden
+                >
+                  Copy
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="setup-step">
+            <span class="setup-number">2</span>
+            <div>
+              <h3>Copy with care</h3>
+              <p>
+                Read <code id="pack-readme">codex/web-dev/README.md</code>, then
+                copy everything inside
+                <code id="copy-path">codex/web-dev/project/</code>, including
+                hidden folders, into your target project. Merge configuration
+                and preserve existing development records.
+              </p>
+            </div>
+          </div>
+          <div class="setup-step">
+            <span class="setup-number">3</span>
+            <div>
+              <h3>Make a plan. Start a phase.</h3>
+              <p>
+                Open the CLI in your target project. Ask the PM to initialize or
+                adopt it. Review the plan, then authorize its actual phase ID.
+              </p>
+              <div class="prompt-examples">
+                <code>Initialize this project. I want to build …</code
+                ><code>Start P1</code>
+              </div>
+              <p class="small-note">Each new phase needs your authorization.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="container section compatibility-section"
+        id="compatibility"
+        aria-labelledby="compatibility-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Clear about what’s tested</p>
+            <h2 id="compatibility-title">
+              Built in the open. <br />Evidence included.
+            </h2>
+          </div>
+          <p>
+            The first alpha is in preparation. All {{PACK_COUNT}} packs generate
+            locally; live runtime coverage varies by CLI and project type.
+          </p>
+        </div>
+        <div class="compatibility-grid">
+          <article>
+            <div class="cli-title">
+              <span class="cli-symbol" aria-hidden="true">✳</span>
+              <h3>Claude Code</h3>
+            </div>
+            <p class="evidence-label">Generated · Native inventory validated</p>
+            <p>
+              Plugin inventory checked for all four domains. Live phase delivery
+              remains experimental.
+            </p>
+          </article>
+          <article>
+            <div class="cli-title">
+              <span class="cli-symbol" aria-hidden="true">⌘</span>
+              <h3>Codex</h3>
+            </div>
+            <p class="evidence-label">Generated · Web phase tested</p>
+            <p>
+              One web development phase completed with QA and corrections. Other
+              workflows have narrower evidence.
+            </p>
+          </article>
+          <article>
+            <div class="cli-title">
+              <span class="cli-symbol" aria-hidden="true">/</span>
+              <h3>Grok Build</h3>
+            </div>
+            <p class="evidence-label">Generated · Runtime experimental</p>
+            <p>
+              All four domain packs generate. Native discovery and live phase
+              delivery remain unverified.
+            </p>
+          </article>
+        </div>
+        <div class="evidence-footer">
+          <p>
+            Evidence reviewed
+            <time datetime="{{EVIDENCE_DATE}}">{{EVIDENCE_DATE}}</time>.
+            Cross-CLI handoffs remain experimental.
+          </p>
+          <a
+            href="https://github.com/avishakya/knitagents/blob/main/docs/compatibility.md"
+            >Read the compatibility matrix <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </section>
+
+      <section
+        class="container section docs-section"
+        id="documentation"
+        aria-labelledby="docs-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Follow the thread</p>
+            <h2 id="docs-title">The details are documented.</h2>
+          </div>
+          <a
+            class="text-link"
+            href="https://github.com/avishakya/knitagents#readme"
+            >Browse the README <span aria-hidden="true">↗</span></a
+          >
+        </div>
+        <div class="docs-grid">
+          <a
+            href="https://github.com/avishakya/knitagents/blob/main/docs/design.md#existing-projects-and-cli-switches"
+            ><h3>Adopt or switch CLIs <span aria-hidden="true">↗</span></h3>
+            <p>
+              Compare packs, merge configuration, and keep project records.
+            </p></a
+          >
+          <a
+            href="https://github.com/avishakya/knitagents/blob/main/model-policies/README.md"
+            ><h3>Models and accounts <span aria-hidden="true">↗</span></h3>
+            <p>Understand model policies, account access, and overrides.</p></a
+          >
+          <a
+            href="https://github.com/avishakya/knitagents/blob/main/docs/public-skills.md"
+            ><h3>Optional public skills <span aria-hidden="true">↗</span></h3>
+            <p>
+              Inspect optional dependencies and installation requirements.
+            </p></a
+          >
+          <a
+            href="https://github.com/avishakya/knitagents/blob/main/CONTRIBUTING.md"
+            ><h3>Contribute a thread <span aria-hidden="true">↗</span></h3>
+            <p>Improve roles, adapters, documentation, and validation.</p></a
+          >
+        </div>
+      </section>
+      <div class="container closing">
+        <div>
+          <h2>Your tools. A team that connects.</h2>
+          <p>Start with one project and one authorized phase.</p>
+        </div>
+        <a class="button button-primary" href="#get-started"
+          >Get started <span aria-hidden="true">↗</span></a
+        >
+      </div>
+    </main>
+    <footer class="container site-footer">
+      <div>
+        <a class="wordmark" href="#" aria-label="KnitAgents home"
+          ><span>Knit<span class="wordmark-accent">Agents</span></span></a
+        >
+        <p>Specialized agents. One close-knit team.</p>
+      </div>
+      <div class="footer-meta">
+        <div>
+          <a href="https://github.com/avishakya/knitagents/blob/main/LICENSE"
+            >MIT license</a
+          ><a
+            href="https://github.com/avishakya/knitagents/blob/main/SECURITY.md"
+            >Security</a
+          ><a href="https://github.com/avishakya/knitagents">GitHub</a>
+        </div>
+        <p>
+          © 2026 Avista Shakya ·
+          <a href="https://github.com/avishakya/knitagents/commit/{{REVISION}}"
+            >Source {{SHORT_REVISION}}</a
+          >{{DIRTY_LABEL}}
+        </p>
+      </div>
+    </footer>
+    <script id="site-data" type="application/json">
+      {{SITE_DATA}}
+    </script>
+  </body>
+</html>
