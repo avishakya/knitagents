@@ -5,6 +5,7 @@ from pathlib import PurePosixPath
 
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 CLIS = ("claude", "codex", "grok")
+OUTPUT_DIR = "dist"
 MANIFEST = ".generation-manifest.json"
 
 

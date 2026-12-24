@@ -6,9 +6,7 @@ __pycache__/
 .env.*
 !.env.example
 /model-policies/local.json
-/claude/*/
-/codex/*/
-/grok/*/
+/dist/
 /_site/
 /output/playwright/
 /.playwright-cli/

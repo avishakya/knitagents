@@ -15,7 +15,7 @@
     const cli = data.clis.find((item) => item.name === state.cli);
     if (!project || !cli) return;
     const command = `python3 scripts/generate_agent_files.py --cli ${cli.name} --project-type ${project.name}`;
-    const path = `${cli.name}/${project.name}`;
+    const path = `dist/${cli.name}/${project.name}`;
     document.getElementById("pack-command").textContent = command;
     document.getElementById("setup-command").textContent =
       `git clone https://github.com/avishakya/knitagents.git\ncd knitagents\n${command}`;

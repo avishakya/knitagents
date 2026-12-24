@@ -39,10 +39,10 @@ class SiteTests(unittest.TestCase):
         with redirect_stdout(io.StringIO()):
             checker.check(self.output)
         html = (self.output / "index.html").read_text(encoding="utf-8")
-        self.assertIn('id="output-path">codex/web-dev/project/', html)
+        self.assertIn('id="output-path">dist/codex/web-dev/project/', html)
         self.assertIn('data-enhanced hidden', html)
         self.assertIn('class="role-card"', html)
-        self.assertIn('id="pack-readme">codex/web-dev/README.md', html)
+        self.assertIn('id="pack-readme">dist/codex/web-dev/README.md', html)
         self.assertNotIn('global-agents', {p.name for p in self.output.iterdir()})
         self.assertFalse((self.output / "site-config.json").exists())
 

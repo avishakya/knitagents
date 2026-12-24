@@ -24,7 +24,7 @@ Or run `./generate_agent_files.sh` on Unix / `generate_agent_files.bat` on Windo
 On Windows the wrapper tries `py -3`, then `python`; it forwards all arguments and
 returns the generator's exit code. On Unix it uses `python3`.
 
-Choose `<cli>/<project-type>/`, read its generated README, then copy the contents
+Choose `dist/<cli>/<project-type>/`, read its generated README, then copy the contents
 of `project/` **including hidden folders** into the target project. Merge existing
 instructions/configuration and preserve populated development records. Packs do
 not depend on this scaffold checkout after copying.
@@ -50,7 +50,7 @@ This Unix example uses a temporary project. Save it elsewhere to keep it.
 ```sh
 python3 scripts/generate_agent_files.py --cli codex --project-type web-dev
 demo_dir=$(mktemp -d) || exit 1
-cp -R codex/web-dev/project/. "$demo_dir/"
+cp -R dist/codex/web-dev/project/. "$demo_dir/"
 python3 scripts/compare_project.py --cli codex --project-type web-dev --target "$demo_dir"
 cd "$demo_dir" || exit 1
 codex
@@ -106,7 +106,7 @@ model-policies/                # shared defaults and ignored personal overrides
 templates/                    # workflow, entry instructions and dev-docs records
 scripts/                      # standard-library generator
 tests/                        # isolated behavioral/format tests
-claude|codex|grok/<domain>/    # generated, ignored; generate after cloning
+dist/<cli>/<domain>/          # generated, ignored; generate after cloning
 ```
 
 There is no global skills folder. Each skill has one owning agent. Other agents

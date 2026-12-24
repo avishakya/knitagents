@@ -11,10 +11,10 @@ ROOT = Path(__file__).resolve().parents[1]
 if not __package__:
     sys.path.insert(0, str(ROOT / "scripts"))
     from knit.output import generate
-    from knit.validation import CLIS, MANIFEST, PackError, skill_header
+    from knit.validation import CLIS, MANIFEST, OUTPUT_DIR, PackError, skill_header
 else:
     from .knit.output import generate
-    from .knit.validation import CLIS, MANIFEST, PackError, skill_header
+    from .knit.validation import CLIS, MANIFEST, OUTPUT_DIR, PackError, skill_header
 
 
 def main():

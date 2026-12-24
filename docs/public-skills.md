@@ -35,7 +35,7 @@ python3 .agent-team/install_public_skills.py --install --skill ui-ux-pro-max
 You can also prepare skills inside an already generated pack before copying it:
 
 ```sh
-python3 scripts/install_public_skills.py --project claude/web-dev/project --install
+python3 scripts/install_public_skills.py --project dist/claude/web-dev/project --install
 ```
 
 Installation requires **Node.js >=22.20 and npx**, in addition to Python. The helper

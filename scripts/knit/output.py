@@ -7,7 +7,7 @@ from pathlib import Path
 
 from .render import render_pack
 from .sources import load_sources
-from .validation import CLIS, MANIFEST, PackError, json_text, names, read_json, relative, safe_path
+from .validation import CLIS, MANIFEST, OUTPUT_DIR, PackError, json_text, names, read_json, relative, safe_path
 
 
 def digest(data):
@@ -110,7 +110,7 @@ def previous_contributors(base, skills):
 
 
 def obsolete_packs(root, tool, domains):
-    folder = safe_path(root, tool)
+    folder = safe_path(root, f"{OUTPUT_DIR}/{tool}")
     if not folder.is_dir():
         return
     for path in sorted(folder.iterdir()):
@@ -136,7 +136,7 @@ def generate(root, *, cli=None, project_type=None, agent=None, check=False, dry_
     for tool in ([cli] if cli else CLIS):
         if not project_type and not agent:
             for path in obsolete_packs(root, tool, domains):
-                print(f"Obsolete managed pack preserved: {path}. Review and move it outside {tool}/.")
+                print(f"Obsolete managed pack preserved: {path}. Review and move it outside {OUTPUT_DIR}/{tool}/.")
                 dirty = True
         for name, domain in domains.items():
             if project_type and name != project_type:
@@ -146,7 +146,7 @@ def generate(root, *, cli=None, project_type=None, agent=None, check=False, dry_
                 data = agents[role][0]
                 contributors.update(skills[key][0] for key in data["skills"])
                 contributors.update(public_skills[key]["owner"] for key in data.get("external_skills", []))
-            base = safe_path(root, f"{tool}/{name}")
+            base = safe_path(root, f"{OUTPUT_DIR}/{tool}/{name}")
             if agent and agent not in contributors and agent not in previous_contributors(base, skills):
                 continue
             expected = render_pack(root, tool, domain, agents, skills, policy, public_skills)
