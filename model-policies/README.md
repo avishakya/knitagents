@@ -6,13 +6,18 @@ recursively; category settings are applied before agent-specific model/effort
 overrides. Allowed effort preferences are low, medium and high; null omits the
 setting. A null Claude model renders `inherit`. Never store credentials here.
 
-| Category | Typical roles | Claude | Codex | Effort |
-|---|---|---|---|---|
-| coordination | PM | sonnet | gpt-6.2-sol | medium |
-| architecture | architect | sonnet | gpt-6.2-sol | high |
-| execution | design/development/strategy/release-manager | sonnet | gpt-6.2-sol | medium |
-| verification | QA/editor/fact checker | sonnet | gpt-6.2-sol | medium |
-| routine | researcher/documenter/writer/copywriter | haiku | gpt-6.1-terra | low |
+| Category | Typical roles | Claude | Codex | Antigravity | Effort (Claude/Codex) |
+|---|---|---|---|---|---|
+| coordination | PM | sonnet | gpt-6.2-sol | pro | medium |
+| architecture | architect | sonnet | gpt-6.2-sol | pro | high |
+| execution | design/development/strategy/release-manager | sonnet | gpt-6.2-sol | inherit | medium |
+| verification | QA/editor/fact checker | sonnet | gpt-6.2-sol | pro | medium |
+| routine | researcher/documenter/writer/copywriter | haiku | gpt-6.1-terra | flash | low |
+
+Antigravity uses portable model tiers (`pro`, `inherit`, `flash`) in custom agent
+frontmatter and `null` effort, because reasoning effort is a session-level CLI
+setting (`agy --effort ...`). Non-null per-role effort overrides for Antigravity
+are rejected by the generator.
 
 Grok uses null model/effort for all categories, inheriting the session. Its
 per-role renderer is not verified; non-null overrides fail clearly. Change its
@@ -46,3 +51,5 @@ Sources checked 2026-12-23:
 - [Codex model guidance](https://learn.chatgpt.com/docs/models)
 - [Codex agent configuration](https://learn.chatgpt.com/docs/agent-configuration/subagents)
 - [Grok settings](https://docs.grok.com/build/settings/reference)
+- [Antigravity models](https://antigravity.google/docs/models)
+- [Antigravity subagents](https://antigravity.google/docs/subagents)

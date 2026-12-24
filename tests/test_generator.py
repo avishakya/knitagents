@@ -56,9 +56,9 @@ class GeneratorTests(unittest.TestCase):
     def packs(self):
         return sorted(p for cli in generator.CLIS for p in (self.root / generator.OUTPUT_DIR / cli).glob("*/project"))
 
-    def test_all_twelve_packs_are_self_contained_and_native_formats_parse(self):
+    def test_all_sixteen_packs_are_self_contained_and_native_formats_parse(self):
         self.assertEqual(self.generate(), 0)
-        self.assertEqual(len(self.packs()), 12)
+        self.assertEqual(len(self.packs()), 16)
         for project in self.packs():
             pack = read(metadata(project))
             self.assertEqual(pack["account_mode"], "subscription")
@@ -81,9 +81,17 @@ class GeneratorTests(unittest.TestCase):
                     data = generator.skill_header(file.read_bytes(), file)
                     self.assertEqual(data["name"], name)
                     for skill in data["skills"]:
-                        self.assertTrue((project / adapter["skill_dir"] / skill / "SKILL.md").is_file())
+                        if cli == "antigravity":
+                            self.assertTrue(skill.startswith("//.agents/skills/"))
+                            skill_name = skill.removeprefix("//.agents/skills/")
+                        else:
+                            skill_name = skill
+                        self.assertTrue((project / adapter["skill_dir"] / skill_name / "SKILL.md").is_file())
                     if cli == "grok":
                         self.assertNotIn("model", data)
+                        self.assertNotIn("effort", data)
+                    elif cli == "antigravity":
+                        self.assertIn("model", data)
                         self.assertNotIn("effort", data)
                 self.assertTrue((project / f".agent-team/roles/{name}/instructions.md").is_file())
             for file in project.rglob("*"):
@@ -288,6 +296,12 @@ class GeneratorTests(unittest.TestCase):
     def test_unverified_grok_override_is_rejected_before_any_output(self):
         write(self.root / "model-policies/local.json", {"clis": {"grok": {"agents": {"documenter": {"model": "custom"}}}}})
         with self.assertRaisesRegex(generator.PackError, "unverified"):
+            self.generate()
+        self.assertEqual(self.packs(), [])
+
+    def test_unsupported_antigravity_effort_override_is_rejected_before_any_output(self):
+        write(self.root / "model-policies/local.json", {"clis": {"antigravity": {"agents": {"documenter": {"effort": "high"}}}}})
+        with self.assertRaisesRegex(generator.PackError, "unsupported"):
             self.generate()
         self.assertEqual(self.packs(), [])
 

@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 OUTPUT = ROOT / "_site"
-CLI_TITLES = {"claude": "Claude Code", "codex": "Codex", "grok": "Grok Build"}
+CLI_TITLES = {"claude": "Claude Code", "codex": "Codex", "grok": "Grok Build", "antigravity": "Antigravity CLI"}
 PROJECT_ORDER = ("web-dev", "mobile-dev", "digital-marketing", "content-writing")
 
 

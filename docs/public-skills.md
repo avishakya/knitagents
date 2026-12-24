@@ -79,6 +79,7 @@ file. Their behavior, source revision and global installs remain unverified.
 | Claude Code | .claude/skills/ui-ux-pro-max/ |
 | Codex | .agents/skills/ui-ux-pro-max/ |
 | Grok Build | .agents/skills/ui-ux-pro-max/ (universal discovery) |
+| Antigravity CLI | .agents/skills/ui-ux-pro-max/ |
 
 Grok's bundled scaffold skills still use `.grok/skills/`. The public installer
 uses the universal location supported by the skills CLI. Actual Grok discovery

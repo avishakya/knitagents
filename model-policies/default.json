@@ -30,6 +30,16 @@
         "routine": {"model": null, "effort": null}
       },
       "agents": {}
+    },
+    "antigravity": {
+      "categories": {
+        "coordination": {"model": "pro", "effort": null},
+        "architecture": {"model": "pro", "effort": null},
+        "execution": {"model": "inherit", "effort": null},
+        "verification": {"model": "pro", "effort": null},
+        "routine": {"model": "flash", "effort": null}
+      },
+      "agents": {}
     }
   }
 }

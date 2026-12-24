@@ -7,7 +7,7 @@ Workers do not recruit other workers.
 For Initialize, Adopt or Resume, read `.agent-team/roles/project-manager/instructions.md`,
 `.agent-team/workflow.md` and `.agent-team/domain.md`. Follow the workflow for
 phase authorization, checkpoints and acceptance. For setup problems consult
-`.agent-team/clis/<cli>/setup.md` for the running CLI (claude, codex or grok).
+`.agent-team/clis/<cli>/setup.md` for the running CLI (claude, codex, grok or antigravity).
 
 Use the specialist roles below for substantive work, QA and documentation.
 If native delegation is unavailable, report it, perform role steps sequentially

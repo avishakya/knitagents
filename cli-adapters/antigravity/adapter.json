@@ -1,0 +1,7 @@
+{
+  "agent_dir": ".agents/agents",
+  "skill_dir": ".agents/skills",
+  "entry_file": "AGENTS.md",
+  "extension": "md",
+  "capabilities": {"native_agents": true, "per_agent_model": true, "per_agent_effort": false, "account_verification": "manual"}
+}

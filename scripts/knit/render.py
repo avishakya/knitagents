@@ -21,6 +21,15 @@ def render_agent(cli, data, instructions, settings, skills):
         rendered = "\n".join(f"{key} = {toml_scalar(value)}" for key, value in values.items()) + "\n"
         tomllib.loads(rendered)
         return rendered
+    if cli == "antigravity":
+        values = {
+            "name": data["name"],
+            "description": data["description"],
+            "skills": [f"//.agents/skills/{skill}" for skill in skills],
+        }
+        if settings.get("model") is not None:
+            values["model"] = settings["model"]
+        return "---\n" + "\n".join(f"{key}: {json.dumps(value, ensure_ascii=False)}" for key, value in values.items()) + "\n---\n\n" + instructions
     values = {"name": data["name"], "description": data["description"], "skills": skills}
     if cli == "claude":
         values.update({key: value for key, value in settings.items() if value is not None})
@@ -132,6 +141,8 @@ def render_pack(root, cli, domain, agents, skills, policy, public_skills):
         if pm.get("effort"):
             config += f"model_reasoning_effort = {toml_scalar(pm['effort'])}\n"
         put("project/.codex/config.toml", config)
+    elif cli == "antigravity":
+        launch = "agy --agent project-manager"
     else:
         launch = "grok"
     guide = (root / "templates/setup.md").read_text(encoding="utf-8")

@@ -134,7 +134,7 @@ def check_policy(policy, agents):
     if not isinstance(policy, dict) or set(policy) != {"account_mode", "clis"}:
         raise PackError("Policy requires account_mode and clis; unknown fields are rejected")
     if not isinstance(policy["clis"], dict) or set(policy["clis"]) != set(CLIS):
-        raise PackError("Policy must configure claude, codex and grok only")
+        raise PackError(f"Policy must configure {', '.join(CLIS)} only")
     if policy["account_mode"] not in ("subscription", "api"):
         raise PackError("account_mode must be subscription or api")
     categories = {data["policy"] for data, _ in agents.values()}
@@ -165,6 +165,8 @@ def check_setting(cli, key, value):
         raise PackError(f"Unsupported effort for {cli}/{key}")
     if cli == "grok" and any(x is not None for x in value.values()):
         raise PackError(f"Grok per-role model/effort is unverified for {key}. Use session inheritance.")
+    if cli == "antigravity" and value.get("effort") is not None:
+        raise PackError(f"Antigravity per-role effort is unsupported in agent frontmatter for {key}. Use session --effort or null.")
 
 
 def settings_for(policy, cli, name, data):

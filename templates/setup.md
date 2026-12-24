@@ -28,8 +28,7 @@ the obsolete metadata only after migrating that CLI. Select the running CLI with
 `--cli {{CLI}}` for every helper command in a combined project.
 
 When switching CLIs, stop prior workers, add the new native files and merge its
-entry instructions. Keep the existing project state and documentation. Codex and
-Grok share the `AGENTS.md` entrypoint; merge rather than replace it. Preserve one
+entry instructions. Keep the existing project state and documentation. Codex, Grok and Antigravity share the `AGENTS.md` entrypoint; merge rather than replace it. Preserve one
 consistent workflow in `.agent-team/` and review old packs for stale instructions.
 
 ## Start the PM
@@ -85,7 +84,7 @@ The helper preserves existing native skill folders without verifying their sourc
 New downloads retain their upstream license as UPSTREAM-LICENSE. Restart/reload
 the CLI and verify skill discovery after installation. The upstream tool may also
 create `.agents/skills/` and skills-lock.json; keep those with the copied pack.
-Public Grok/Codex skills use `.agents/skills/`; Claude uses `.claude/skills/`.
+Public Codex/Grok/Antigravity skills use `.agents/skills/`; Claude uses `.claude/skills/`.
 Public dependencies are optional and not preloaded before they exist: when missing,
 agents use the bundled workflow. Tools and MCP servers are separate dependencies.
 

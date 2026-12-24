@@ -17,8 +17,8 @@ import urllib.request
 from pathlib import Path, PurePosixPath
 
 SKILLS_VERSION = "1.12.2"
-AGENTS = {"claude": "claude-code", "codex": "codex", "grok": "grok"}
-SKILL_ROOTS = {"claude": ".claude/skills", "codex": ".agents/skills", "grok": ".agents/skills"}
+AGENTS = {"claude": "claude-code", "codex": "codex", "grok": "grok", "antigravity": "antigravity"}
+SKILL_ROOTS = {"claude": ".claude/skills", "codex": ".agents/skills", "grok": ".agents/skills", "antigravity": ".agents/skills"}
 IDENTIFIER = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 REPOSITORY = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9][A-Za-z0-9_.-]*\Z")
 

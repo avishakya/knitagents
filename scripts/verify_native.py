@@ -26,12 +26,20 @@ def inspect_cli(project, cli, pack):
             "description": "Temporary validation fixture", "author": {"name": "KnitAgents"}
         }), encoding="utf-8")
         command = ["claude", "plugin", "validate", str(folder), "--strict", "--json"]
+    elif cli == "antigravity":
+        command = ["agy", "agents"]
     else:
         command = ["codex", "debug", "prompt-input", "Check startup"]
     # Startup context may contain private user settings. Report counts only.
     process = subprocess.run(command, cwd=project, capture_output=True, timeout=60)
     if process.returncode:
         raise PackError(f"{cli} inspection exited {process.returncode}")
+    if cli == "antigravity":
+        text = process.stdout.decode("utf-8", errors="replace")
+        missing = [name for name in pack["agents"] if name not in text]
+        if missing:
+            raise PackError(f"Antigravity agent inventory missing: {', '.join(missing)}")
+        return f"native agent inventory verified ({len(pack['agents'])} agents)"
     report = json.loads(process.stdout)
     if cli == "claude":
         provided = report.get("provides") or {}
@@ -67,7 +75,7 @@ def verify(cli):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cli", choices=("claude", "codex"), required=True)
+    parser.add_argument("--cli", choices=("claude", "codex", "antigravity"), required=True)
     try:
         verify(parser.parse_args().cli)
     except (OSError, ValueError, subprocess.SubprocessError) as exc:

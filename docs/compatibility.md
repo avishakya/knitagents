@@ -16,6 +16,7 @@ Codex CLI 0.179.0. See [validation](validation.md) and [acceptance exercises](ac
 | Claude Code | Generated | Plugin inventory validated for all domains. GLM-5.4 startup identified the web PM and specialist roles | Experimental, GLM quota blocked the phase | Experimental |
 | Codex | Generated | Native validated for startup entry and skill paths | Runtime tested on web-dev. Adopt with self-review exercised on content-writing. Other workflows experimental | Experimental |
 | Grok Build | Generated | Experimental, executable unavailable | Experimental | Experimental |
+| Antigravity CLI | Generated | Experimental (`agy agents` returned empty output in disposable project on CLI 1.6.4) | Experimental | Experimental |
 
 The domains are web-dev, mobile-dev, digital-marketing and content-writing.
 Native checks cover the specific resources named above. They leave account
@@ -42,6 +43,7 @@ Native use of the downloaded skill remains unverified. See
 | Claude | CLAUDE.md | .claude/agents/*.md | .claude/skills/ |
 | Codex | AGENTS.md | .codex/agents/*.toml | .agents/skills/ |
 | Grok Build | AGENTS.md | .grok/agents/*.md | .grok/skills/ |
+| Antigravity CLI | AGENTS.md | .agents/agents/*.md | .agents/skills/ |
 
 CLI configuration and skill loading can change across versions. The versions
 above describe evidence, not a tested minimum-version guarantee. Existing global
@@ -54,9 +56,11 @@ Subscription intent in metadata does not authenticate an account or prevent API
 environment variables/provider settings from affecting billing. No current
 entitlement, quota, price or spending cap is guaranteed.
 
-Claude and Codex receive requested per-role model/effort settings. Grok inherits
-the session model/effort; this adapter rejects non-null per-role overrides because
-their emission is not verified. A bundled model catalog establishes client
+Claude and Codex receive requested per-role model/effort settings. Antigravity
+receives portable per-role model tiers (`pro`, `inherit`, `flash`) in frontmatter
+while rejecting non-null per-role effort overrides (effort is session-level via
+`agy --effort`). Grok inherits the session model/effort; this adapter rejects
+non-null per-role overrides because their emission is not verified. A bundled model catalog establishes client
 knowledge, not account access. Check actual models and substitutions before work.
 
 ## Updating evidence

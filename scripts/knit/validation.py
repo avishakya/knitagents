@@ -4,7 +4,7 @@ import re
 from pathlib import PurePosixPath
 
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
-CLIS = ("claude", "codex", "grok")
+CLIS = ("claude", "codex", "grok", "antigravity")
 OUTPUT_DIR = "dist"
 MANIFEST = ".generation-manifest.json"
 
@@ -118,7 +118,7 @@ def adapter_for(root, cli):
     caps = adapter["capabilities"]
     if not isinstance(caps, dict) or caps != {
         "native_agents": True, "per_agent_model": cli != "grok",
-        "per_agent_effort": cli != "grok", "account_verification": "manual",
+        "per_agent_effort": cli in ("claude", "codex"), "account_verification": "manual",
     } or any(type(caps[k]) is not bool for k in ("native_agents", "per_agent_model", "per_agent_effort")):
         raise PackError(f"{path}: capabilities must match the {cli} renderer")
     return adapter
