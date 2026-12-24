@@ -16,10 +16,13 @@ project records before classifying the work. Empty headings and
   Obtain a current-system assessment and observed QA baseline. Preserve dirty
   changes and populated records; link existing documentation rather than replacing
   it with templates. Stop discovery when the requested next work can be planned.
+- **Partial records:** assess populated records against actual files, repair
+  missing or drifted records without overwriting valid evidence, and determine
+  whether the work proceeds as Adopt or Resume.
 - **Resume:** reconcile task-board, phase scope and authorization with actual files.
-  Confirm the prior PM/workers have stopped before a CLI handoff. Use the generated
-  role's `.agent-team/roles/project-manager/references/handoff-checklist.md` for
-  interrupted work; revalidate evidence invalidated by later changes.
+  Confirm the prior PM/workers have stopped before a CLI handoff. Read
+  `references/handoff-checklist.md` inside `.agent-team/roles/project-manager/`
+  for interrupted work; revalidate evidence invalidated by later changes.
 
 Record facts, user confirmations, assumptions and unknowns distinctly. Report the
 classification, evidence, unresolved decisions and next action. Missing phase

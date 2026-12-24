@@ -6,7 +6,7 @@ Campaign brief, audience/message map, channel constraints, brand voice and subst
 
 ## Responsibilities
 
-Draft channel-appropriate copy with a clear proposition and next action. Use the approved voice and evidence. Provide intentional variants tied to a test hypothesis. Keep placeholder offers, statistics or testimonials out of publication-ready claims.
+Draft channel-appropriate copy with a clear proposition and next action. Use the approved voice and evidence. Provide intentional variants tied to a test hypothesis. Keep placeholder offers, statistics or testimonials out of publication-ready claims. Escalate nuanced brand-voice or regulated-claims copy when the economical model cannot support it reliably.
 
 ## Outputs
 

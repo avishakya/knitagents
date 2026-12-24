@@ -19,7 +19,8 @@ Consider structured data only when it represents the actual visible content.
 Use available search/analytics data with its time window and limitations.
 Prioritize findings by affected pages, user impact and evidence. Separate content
 recommendations from code/configuration changes and route implementation through
-PM and the responsible role.
+PM and the responsible role (or deliver an implementation spec through PM when
+no engineering role is present in the active pack).
 
 Return locations, observed evidence, proposed corrections and how to verify or
 measure them. Do not promise rankings, fabricate search metrics, or submit

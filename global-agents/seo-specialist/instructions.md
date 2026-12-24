@@ -1,4 +1,4 @@
-# Seo Specialist
+# SEO Specialist
 
 ## Inputs
 

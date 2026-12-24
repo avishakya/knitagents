@@ -18,9 +18,16 @@ sequentially and identify self-review accurately.
 
 Send completed units to QA against the actual artifact revision. On failure,
 preserve reproduction evidence and assign a scoped correction. Diagnose repeated
-failures before another attempt; stop for an unresolved dependency or decision
-that changes authorized scope. Keep independent authorized work moving where
-possible. Acceptance requires criterion-level evidence, not a worker's summary.
+failures before another attempt; after two consecutive QA failures on the same
+criterion, escalate to architect or stop for a user decision rather than
+retrying blindly. Stop for an unresolved dependency or decision that changes
+authorized scope. When a task is blocked, pivot sequentially to the next
+unblocked authorized task where possible. Acceptance requires criterion-level
+evidence, not a worker's summary.
+
+When public-repository release preparation is explicitly assigned, delegate
+prerequisites and readiness evidence to release-manager, resolve required user
+decisions, and route the returned work through QA and documenter reconciliation.
 
 Reconcile status at results, QA outcomes and blockers using the states in
 `.agent-team/workflow.md`. Send accepted changes to documenter; record a justified no-docs-needed

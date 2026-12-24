@@ -19,9 +19,9 @@ Continue independent preparation while answers are pending.
 
 ## Prepare applicable artifacts
 
-Use the generated role resource
-`.agent-team/roles/release-manager/references/release-checklist.md` to assess what
-the repository actually needs. Edit maintained sources and regenerate outputs.
+Read `references/release-checklist.md` inside `.agent-team/roles/release-manager/`
+to assess what the repository actually needs. Edit maintained sources and
+regenerate outputs.
 Ensure applicable licenses and attribution travel with redistributed packs or
 templates. Verify standard license text against its authoritative source when
 adding or changing it; preserve third-party notices.

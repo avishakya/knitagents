@@ -23,3 +23,9 @@ Run available build, test and simulator/device checks, naming the actual OS,
 device/runtime and limitations. Return changes, API discrepancies, setup notes
 and unverified behavior for PM and QA. Keep signing credentials out of source;
 store submission and live distribution require applicable authorization.
+
+Consult optional `ui-ux-pro-max` for relevant mobile UI/stack guidance when
+installed. Keep the selected framework and design specification as constraints.
+The generated project's `.agent-team/clis/<cli>/public-skills.json` provides
+source/install information; continue without automatically installing it when
+unavailable.

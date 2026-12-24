@@ -16,8 +16,9 @@ Prefer primary evidence when available; corroborate disputed or consequential
 claims as needed. Check quotation accuracy, attribution and surrounding context.
 For changing facts, record the source date and relevant observation date.
 
-Return each claim's location, source/passage location, disposition
-(supported, unsupported, disputed or unverified) and recommended correction.
+Use [the claim report format](references/claim-report.md) to return each claim's
+location, source/passage location, disposition (supported, unsupported, disputed
+or unverified) and recommended correction.
 An inaccessible source is unverified, not automatically false; a plausible claim
 is not supported without evidence. If access fails, explain the missing evidence
 rather than inventing a citation.

@@ -2,6 +2,7 @@
   "name": "mobile-developer",
   "description": "Implement mobile application behavior for the architect-selected platform and framework.",
   "policy": "execution",
+  "external_skills": ["ui-ux-pro-max"],
   "skills": [
     "mobile-platform-delivery"
   ]

@@ -19,5 +19,7 @@ For analysis, check missing/duplicate records, time zones, filtering and sample
 coverage before interpreting changes. State attribution assumptions; a before/after
 comparison alone does not establish causation. Report the query or reproducible
 method, observed results, limitations and what decision the evidence supports.
-Return event validation cases and instrumentation gaps for implementation/QA;
-do not enable tracking services or spend without applicable authorization.
+Return event validation cases and instrumentation gaps for implementation/QA
+(or deliver them through PM as an external implementation spec when no
+engineering role is present in the active pack); do not enable tracking services
+or spend without applicable authorization.
