@@ -7,7 +7,7 @@ for relevant design-system or stack guidance when it is installed.
 
 The first optional dependency is `ui-ux-pro-max`, declared once beside designer's
 instructions and referenced by designer, frontend, mobile-developer and
-desktop-developer metadata. It is included as a dependency in the sixteen web,
+desktop-developer metadata. It is included as a dependency in the twenty web,
 mobile, desktop and marketing packs that contain those roles.
 Content-writing packs have no public dependencies by default. No global skills
 source folder is introduced.

@@ -28,6 +28,8 @@ def inspect_cli(project, cli, pack):
         command = ["claude", "plugin", "validate", str(folder), "--strict", "--json"]
     elif cli == "antigravity":
         command = ["agy", "agents"]
+    elif cli == "opencode":
+        command = ["opencode", "debug", "agents"]
     else:
         command = ["codex", "debug", "prompt-input", "Check startup"]
     # Startup context may contain private user settings. Report counts only.
@@ -41,6 +43,16 @@ def inspect_cli(project, cli, pack):
             raise PackError(f"Antigravity agent inventory missing: {', '.join(missing)}")
         return f"native agent inventory verified ({len(pack['agents'])} agents)"
     report = json.loads(process.stdout)
+    if cli == "opencode":
+        by_id = {item.get("id"): item for item in report if isinstance(item, dict)}
+        missing = [name for name in pack["agents"] if name not in by_id]
+        if missing:
+            raise PackError(f"OpenCode agent inventory missing: {', '.join(missing)}")
+        for name in pack["agents"]:
+            expected_mode = "primary" if name == "project-manager" else ("all" if name == "release-manager" else "subagent")
+            if by_id[name].get("mode") != expected_mode:
+                raise PackError(f"OpenCode agent {name} mode mismatch: {by_id[name].get('mode')!r} != {expected_mode!r}")
+        return f"native agent inventory verified ({len(pack['agents'])} agents)"
     if cli == "claude":
         provided = report.get("provides") or {}
         for key in ("agents", "skills"):
@@ -75,7 +87,7 @@ def verify(cli):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cli", choices=("claude", "codex", "antigravity"), required=True)
+    parser.add_argument("--cli", choices=("claude", "codex", "antigravity", "opencode"), required=True)
     try:
         verify(parser.parse_args().cli)
     except (OSError, ValueError, subprocess.SubprocessError) as exc:

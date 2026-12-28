@@ -23,6 +23,8 @@ body:
         - Claude Code
         - Codex
         - Grok Build
+        - Antigravity CLI
+        - OpenCode
         - Multiple CLIs
     validations:
       required: true

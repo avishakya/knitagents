@@ -167,6 +167,8 @@ def check_setting(cli, key, value):
         raise PackError(f"Grok per-role model/effort is unverified for {key}. Use session inheritance.")
     if cli == "antigravity" and value.get("effort") is not None:
         raise PackError(f"Antigravity per-role effort is unsupported in agent frontmatter for {key}. Use session --effort or null.")
+    if cli == "opencode" and value.get("effort") is not None and value.get("model") is None:
+        raise PackError(f"OpenCode per-role effort requires a provider/model string for {key} (rendered as provider/model#effort).")
 
 
 def settings_for(policy, cli, name, data):

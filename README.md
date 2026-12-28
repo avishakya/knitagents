@@ -2,11 +2,11 @@
 
 **Specialized agents. One close-knit team.**
 
-The first alpha is being prepared. All 20 packs generate locally.
+The first alpha is being prepared. All 25 packs generate locally.
 Codex completed a web development phase and Claude Code (GLM API) completed web and desktop development phases with QA and corrections. See [compatibility](docs/compatibility.md) for tested
 coverage and [release readiness](dev-docs/dev/release-readiness.md) for launch status.
 
-Maintain agents once. Generate a team for **Claude Code, Codex, Grok Build, or Antigravity CLI**,
+Maintain agents once. Generate a team for **Claude Code, Codex, Grok Build, Antigravity CLI, or OpenCode**,
 then copy it into a new or existing project. All CLIs support packs for
 **web development, mobile development, desktop development, digital marketing, and content writing**
 (see [project types log & pipeline](docs/project-types.md)).

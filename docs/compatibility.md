@@ -1,8 +1,8 @@
 # KnitAgents compatibility and verification matrix
 
-Checked 2026-12-28 on Linux with Python 3.14.4, Claude Code 2.1.358 (GLM API)
-and Codex CLI 0.179.0 (prior 2026-12-23 run). See [validation](validation.md)
-and [acceptance exercises](acceptance.md).
+Checked 2026-12-28 on Linux with Python 3.14.4, Claude Code 2.1.358 (GLM API),
+OpenCode v2.6.7 (GLM API), and Codex CLI 0.179.0 (prior 2026-12-23 run). See
+[validation](validation.md) and [acceptance exercises](acceptance.md).
 
 - **Generated** means offline rendering and static checks passed.
 - **Native validated** requires the named tooling to identify the resources
@@ -18,6 +18,7 @@ and [acceptance exercises](acceptance.md).
 | Codex | Generated | Native validated for startup entry and skill paths | Runtime tested on web-dev. Adopt with self-review exercised on content-writing. Other workflows experimental | Experimental |
 | Grok Build | Generated | Experimental, executable unavailable | Experimental | Experimental |
 | Antigravity CLI | Generated | Experimental (`agy agents` returned empty output in disposable project on CLI 1.6.4) | Experimental | Experimental |
+| OpenCode | Generated | Native validated on v2.6.7 (`opencode debug agents` verified all 5 domains + modes; PM startup smoke-tested on `zai-coding-plan/glm-5.3-flash`) | Experimental | Experimental |
 
 The domains are web-dev, mobile-dev, desktop-dev, digital-marketing and content-writing.
 `desktop-dev` (added 2026-12-28) is generated for all four CLIs, native-verified
@@ -47,6 +48,7 @@ Native use of the downloaded skill remains unverified. See
 | Codex | AGENTS.md | .codex/agents/*.toml | .agents/skills/ |
 | Grok Build | AGENTS.md | .grok/agents/*.md | .grok/skills/ |
 | Antigravity CLI | AGENTS.md | .agents/agents/*.md | .agents/skills/ |
+| OpenCode | AGENTS.md | .opencode/agents/*.md | .opencode/skills/ |
 
 CLI configuration and skill loading can change across versions. The versions
 above describe evidence, not a tested minimum-version guarantee. Existing global
@@ -62,7 +64,10 @@ entitlement, quota, price or spending cap is guaranteed.
 Claude and Codex receive requested per-role model/effort settings. Antigravity
 receives portable per-role model tiers (`pro`, `inherit`, `flash`) in frontmatter
 while rejecting non-null per-role effort overrides (effort is session-level via
-`agy --effort`). Grok inherits the session model/effort; this adapter rejects
+`agy --effort`). OpenCode defaults to `null` (session inheritance) because it is
+provider-agnostic, and supports `provider/model` (plus optional `#effort`
+variant) overrides in `model-policies/local.json` while rejecting `effort`
+without `model`. Grok inherits the session model/effort; this adapter rejects
 non-null per-role overrides because their emission is not verified. A bundled model catalog establishes client
 knowledge, not account access. Check actual models and substitutions before work.
 

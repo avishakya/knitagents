@@ -19,6 +19,12 @@ frontmatter and `null` effort, because reasoning effort is a session-level CLI
 setting (`agy --effort ...`). Non-null per-role effort overrides for Antigravity
 are rejected by the generator.
 
+OpenCode is provider-agnostic and uses `null` model/effort by default so roles
+inherit the active OpenCode session model. In `model-policies/local.json`, set
+`model` to a `provider/model` ID from `opencode models` (and optional `effort`
+`low`/`medium`/`high`, rendered as `provider/model#effort`). Setting `effort`
+without `model` is rejected by the generator.
+
 Grok uses null model/effort for all categories, inheriting the session. Its
 per-role renderer is not verified; non-null overrides fail clearly. Change its
 session through the installed model picker or `grok --model <available-model>`.
@@ -53,3 +59,5 @@ Sources checked 2026-12-23:
 - [Grok settings](https://docs.grok.com/build/settings/reference)
 - [Antigravity models](https://antigravity.google/docs/models)
 - [Antigravity subagents](https://antigravity.google/docs/subagents)
+- [OpenCode agents](https://opencode.ai/docs/agents/)
+- [OpenCode configuration](https://opencode.ai/docs/config/)

@@ -1,5 +1,35 @@
 # Validation results
 
+## OpenCode native adapter verification, 2026-12-28
+
+Assessed the new `opencode` adapter (`cli-adapters/opencode/`) on Linux with
+Python 3.14.4 and OpenCode `v2.6.7` (with Z.AI Coding Plan GLM models
+configured).
+
+- `python3 scripts/generate_agent_files.py` generated all 25 packs (5 CLIs × 5
+  project types), including `dist/opencode/{web-dev,mobile-dev,desktop-dev,digital-marketing,content-writing}`.
+  `--check` reported zero pending writes/removals.
+- `python3 -m unittest discover -s tests -q` ran **72 tests (71 passed, 1
+  Windows-only skipped)**, including OpenCode frontmatter/`mode` parsing,
+  `provider/model#effort` variant rendering, and rejection of `effort` without
+  `model`.
+- `python3 scripts/build_site.py && python3 scripts/check_site.py` staged
+  `_site/` (25 packs) and passed all checks.
+- `python3 scripts/verify_native.py --cli opencode` ran `opencode debug agents`
+  against disposable packs for all 5 domains and verified every expected agent
+  ID and `mode` (`primary` for `project-manager`, `all` for `release-manager`,
+  `subagent` for specialists):
+  - `opencode/content-writing`: 10 agents verified
+  - `opencode/desktop-dev`: 9 agents verified
+  - `opencode/digital-marketing`: 11 agents verified
+  - `opencode/mobile-dev`: 9 agents verified
+  - `opencode/web-dev`: 9 agents verified
+- Disposable live startup smoke check (`opencode run --agent project-manager -m zai-coding-plan/glm-5.3-flash --archived` in a copy of `dist/opencode/web-dev/project/`) booted `project-manager` on `glm-5.3-flash` and listed all 8 specialist roles.
+- **Limitations:** Full Initialize/Resume phase delivery with subagent
+  delegation, QA failure/correction cycle, public-skill installation via
+  `skills@1.12.2 --agent opencode`, and cross-CLI handoffs remain unverified for
+  OpenCode.
+
 ## Claude Code desktop-dev runtime verification (GLM API), 2026-12-28
 
 Assessed the generated `dist/claude/desktop-dev/project/` pack from the local

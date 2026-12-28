@@ -30,6 +30,19 @@ def render_agent(cli, data, instructions, settings, skills):
         if settings.get("model") is not None:
             values["model"] = settings["model"]
         return "---\n" + "\n".join(f"{key}: {json.dumps(value, ensure_ascii=False)}" for key, value in values.items()) + "\n---\n\n" + instructions
+    if cli == "opencode":
+        mode = "primary" if data["name"] == "project-manager" else ("all" if data["name"] == "release-manager" else "subagent")
+        values = {
+            "name": data["name"],
+            "description": data["description"],
+            "mode": mode,
+        }
+        if settings.get("model") is not None:
+            model = settings["model"]
+            if settings.get("effort") and "#" not in model:
+                model = f"{model}#{settings['effort']}"
+            values["model"] = model
+        return "---\n" + "\n".join(f"{key}: {json.dumps(value, ensure_ascii=False)}" for key, value in values.items()) + "\n---\n\n" + instructions
     values = {"name": data["name"], "description": data["description"], "skills": skills}
     if cli == "claude":
         values.update({key: value for key, value in settings.items() if value is not None})
@@ -143,6 +156,8 @@ def render_pack(root, cli, domain, agents, skills, policy, public_skills):
         put("project/.codex/config.toml", config)
     elif cli == "antigravity":
         launch = "agy --agent project-manager"
+    elif cli == "opencode":
+        launch = "opencode --agent project-manager"
     else:
         launch = "grok"
     guide = (root / "templates/setup.md").read_text(encoding="utf-8")

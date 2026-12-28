@@ -40,6 +40,16 @@
         "routine": {"model": "flash", "effort": null}
       },
       "agents": {}
+    },
+    "opencode": {
+      "categories": {
+        "coordination": {"model": null, "effort": null},
+        "architecture": {"model": null, "effort": null},
+        "execution": {"model": null, "effort": null},
+        "verification": {"model": null, "effort": null},
+        "routine": {"model": null, "effort": null}
+      },
+      "agents": {}
     }
   }
 }

@@ -56,9 +56,9 @@ class GeneratorTests(unittest.TestCase):
     def packs(self):
         return sorted(p for cli in generator.CLIS for p in (self.root / generator.OUTPUT_DIR / cli).glob("*/project"))
 
-    def test_all_sixteen_packs_are_self_contained_and_native_formats_parse(self):
+    def test_all_packs_are_self_contained_and_native_formats_parse(self):
         self.assertEqual(self.generate(), 0)
-        self.assertEqual(len(self.packs()), 20)
+        self.assertEqual(len(self.packs()), 25)
         for project in self.packs():
             pack = read(metadata(project))
             self.assertEqual(pack["account_mode"], "subscription")
@@ -77,6 +77,13 @@ class GeneratorTests(unittest.TestCase):
                     data = tomllib.loads(file.read_text())
                     self.assertEqual(data["name"], name)
                     self.assertTrue(data["developer_instructions"].strip())
+                elif cli == "opencode":
+                    data = generator.skill_header(file.read_bytes(), file)
+                    self.assertTrue(data["description"].strip())
+                    expected_mode = "primary" if name == "project-manager" else ("all" if name == "release-manager" else "subagent")
+                    self.assertEqual(data["mode"], expected_mode)
+                    self.assertNotIn("model", data)
+                    self.assertNotIn("effort", data)
                 else:
                     data = generator.skill_header(file.read_bytes(), file)
                     self.assertEqual(data["name"], name)
@@ -304,6 +311,20 @@ class GeneratorTests(unittest.TestCase):
         with self.assertRaisesRegex(generator.PackError, "unsupported"):
             self.generate()
         self.assertEqual(self.packs(), [])
+
+    def test_opencode_effort_without_model_is_rejected_before_any_output(self):
+        write(self.root / "model-policies/local.json", {"clis": {"opencode": {"agents": {"documenter": {"effort": "low"}}}}})
+        with self.assertRaisesRegex(generator.PackError, "provider/model"):
+            self.generate()
+        self.assertEqual(self.packs(), [])
+
+    def test_opencode_model_and_effort_render_as_variant(self):
+        write(self.root / "model-policies/local.json", {"clis": {"opencode": {"agents": {"project-manager": {"model": "zai-coding-plan/glm-5.4", "effort": "medium"}}}}})
+        self.assertEqual(self.generate(cli="opencode", project_type="web-dev"), 0)
+        pm = self.root / "dist/opencode/web-dev/project/.opencode/agents/project-manager.md"
+        data = generator.skill_header(pm.read_bytes(), pm)
+        self.assertEqual(data["mode"], "primary")
+        self.assertEqual(data["model"], "zai-coding-plan/glm-5.4#medium")
 
     def test_policy_typo_is_rejected_rather_than_silently_ignored(self):
         write(self.root / "model-policies/local.json", {"clis": {"codex": {"agents": {"documeter": {"model": "custom"}}}}})

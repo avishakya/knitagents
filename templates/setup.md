@@ -28,7 +28,7 @@ the obsolete metadata only after migrating that CLI. Select the running CLI with
 `--cli {{CLI}}` for every helper command in a combined project.
 
 When switching CLIs, stop prior workers, add the new native files and merge its
-entry instructions. Keep the existing project state and documentation. Codex, Grok and Antigravity share the `AGENTS.md` entrypoint; merge rather than replace it. Preserve one
+entry instructions. Keep the existing project state and documentation. Codex, Grok, Antigravity and OpenCode share the `AGENTS.md` entrypoint; merge rather than replace it. Preserve one
 consistent workflow in `.agent-team/` and review old packs for stale instructions.
 
 ## Start the PM

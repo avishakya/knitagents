@@ -1,0 +1,7 @@
+{
+  "agent_dir": ".opencode/agents",
+  "skill_dir": ".opencode/skills",
+  "entry_file": "AGENTS.md",
+  "extension": "md",
+  "capabilities": {"native_agents": true, "per_agent_model": true, "per_agent_effort": true, "account_verification": "manual"}
+}
