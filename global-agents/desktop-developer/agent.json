@@ -1,0 +1,9 @@
+{
+  "name": "desktop-developer",
+  "description": "Implement desktop application behavior for the architect-selected framework, OS targets, and host boundaries.",
+  "policy": "execution",
+  "external_skills": ["ui-ux-pro-max"],
+  "skills": [
+    "desktop-platform-delivery"
+  ]
+}

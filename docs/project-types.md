@@ -16,6 +16,7 @@ Every project type includes the 6 shared core roles: `project-manager`, `researc
 | `mobile-dev` | Mobile development | 2026-12-23 (Initiation) | `914a85d` | `designer`, `mobile-developer`, `backend` | Included at repository initiation (`project-types/mobile-dev/project.json`). |
 | `content-writing` | Content writing | 2026-12-23 (Initiation) | `914a85d` | `content-strategist`, `writer`, `editor`, `fact-checker` | Included at repository initiation (`project-types/content-writing/project.json`). |
 | `digital-marketing` | Digital marketing | 2026-12-23 (Initiation) | `914a85d` | `marketing-strategist`, `copywriter`, `seo-specialist`, `analytics-specialist`, `designer` | Included at repository initiation (`project-types/digital-marketing/project.json`). |
+| `desktop-dev` | Desktop development | 2026-12-28 | `project-types/desktop-dev/` | `designer`, `desktop-developer`, `backend` | Added `desktop-developer` role (`desktop-platform-delivery` skill), `project-types/desktop-dev/`, offline config-store acceptance fixture, and Claude Code (GLM API) runtime validation. |
 
 ---
 
@@ -30,7 +31,6 @@ Candidate project types under consideration. Roles marked *(reused)* already exi
 | `backend-api` | Services, REST/GraphQL/gRPC APIs, SDKs, CLIs, libraries | `backend` *(reused)*, `api-designer` / `sdk-developer`, `security-reviewer` | Contract/schema tests, versioning, and publishing without frontend/designer overhead. |
 | `data-ml` | ETL pipelines, analytics models, ML workflows, LLM evals | `data-engineer`, `ml-engineer`, `eval-specialist` / `data-analyst` | Strong fit for evidence-based QA (dataset checks, reproducibility, eval baselines). |
 | `devops-infra` | IaC (Terraform/OpenTofu), CI/CD, Kubernetes, cloud ops | `infra-engineer`, `sre` / `observability-specialist`, `security-engineer` | High-stakes plan/dry-run and rollback gates align with phase authorization. |
-| `desktop-dev` | Electron, Tauri, Qt, native desktop apps | `designer` *(reused)*, `desktop-developer`, `backend` *(reused)* | Mirrors `mobile-dev` with OS packaging, offline state, and cross-platform QA. |
 | `game-dev` | Godot, Unity, Unreal, browser games | `game-designer`, `gameplay-programmer`, `technical-artist` / `level-designer` | Clear handoff across design spec, implementation, playtest QA, and build release. |
 
 ### Security & Quality

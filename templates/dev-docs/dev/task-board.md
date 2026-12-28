@@ -2,8 +2,8 @@
 
 Status: uninitialized
 
-No tasks have been assigned. Use stable IDs such as WEB-001, MOB-001, MKT-001,
-or CNT-001; never reuse a completed ID. Each task uses the record below.
+No tasks have been assigned. Use stable IDs such as WEB-001, MOB-001, DESK-001,
+MKT-001, or CNT-001; never reuse a completed ID. Each task uses the record below.
 
 ## Task record format
 

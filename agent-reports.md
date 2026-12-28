@@ -246,3 +246,13 @@ The KnitAgents roster is cohesive, token-efficient, and disciplined about **auth
 | **P3** | `fact-checker` | Add a compact `skills/fact-checker-claim-verification/references/claim-report.md` template mirroring `qa`'s `report-format.md`. |
 | **P3** | `mobile-developer` | Decide whether `mobile-developer` should optionally declare `"external_skills": ["ui-ux-pro-max"]` for parity with `designer` and `frontend`. |
 | **P3** | `seo-specialist`, `analytics-specialist` | Clarify that when no engineering implementation role is present in the active pack (e.g., standalone `digital-marketing`), code/tracking changes are delivered as external implementation specs through PM. |
+
+---
+
+## Addendum 2026-12-28: `desktop-developer`
+
+Added after the 18-agent audit above (roster is now 19 agents and 20 skills). Audit details are in the desktop-dev skills audit; summary below.
+
+| Agent | Policy Tier | Project Types | Skills | External Skills | References | `instructions.md` Lines | Health |
+|---|---|---|---|---|---|---:|---|
+| `desktop-developer` | `execution` | `desktop-dev` | `desktop-platform-delivery` | `ui-ux-pro-max` | — | 17 | Strong (runtime-tested on Claude Code GLM API) |

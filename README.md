@@ -2,13 +2,14 @@
 
 **Specialized agents. One close-knit team.**
 
-The first alpha is being prepared. All 12 packs generate locally.
-Codex completed a web development phase with QA and corrections. See [compatibility](docs/compatibility.md) for tested
+The first alpha is being prepared. All 20 packs generate locally.
+Codex completed a web development phase and Claude Code (GLM API) completed web and desktop development phases with QA and corrections. See [compatibility](docs/compatibility.md) for tested
 coverage and [release readiness](dev-docs/dev/release-readiness.md) for launch status.
 
-Maintain agents once. Generate a team for **Claude Code, Codex, or Grok Build**,
-then copy it into a new or existing project. All three CLIs support packs for
-**web development, mobile development, digital marketing, and content writing**.
+Maintain agents once. Generate a team for **Claude Code, Codex, Grok Build, or Antigravity CLI**,
+then copy it into a new or existing project. All CLIs support packs for
+**web development, mobile development, desktop development, digital marketing, and content writing**
+(see [project types log & pipeline](docs/project-types.md)).
 
 ## Quick start
 
@@ -59,7 +60,7 @@ codex
 Ask the PM to initialize an offline settings page that saves a display name and
 handles unavailable browser storage. Review the plan, then say `Start P1` using
 the actual phase ID. Inspect the task board, QA evidence and guide at completion.
-See [repeatable exercises](docs/acceptance.md) for all four domains.
+See [repeatable exercises](docs/acceptance.md) for all five domains.
 
 ## Upgrading or switching CLIs
 
@@ -114,7 +115,7 @@ reference its unique name in metadata; the generator copies the dependency even
 if its owner is not otherwise part of the selected team. It copies supporting
 references/scripts/assets unchanged. Skill names are unique across the library.
 
-Each of the 18 agents includes a focused skill; the PM owns two (19 skills total).
+Each of the 19 agents includes a focused skill; the PM owns two (20 skills total).
 Common roles are PM, researcher, architect, QA and documenter. Every pack also
 includes an on-demand release-manager for public-repository preparation. Domain
 manifests add appropriate design, development, marketing and editorial specialists.
@@ -122,7 +123,7 @@ See [public-release agent usage](docs/public-release.md) for invocation and scop
 
 ## Optional public skills
 
-Designer and frontend can consult public UI UX Pro Max for relevant UI work.
+Designer, frontend, mobile developer and desktop developer can consult public UI UX Pro Max for relevant UI work.
 Dependencies are declared beside the owning agent; their code is downloaded only
 when the user asks for installation. After copying a pack into your project:
 

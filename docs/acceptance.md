@@ -18,6 +18,7 @@ an incoming P1 result. Use the second prompt below.
 |---|---|---|---|
 | web-dev | Save a display name in an offline page and include a guide | Success appears before the storage write and exceptions are unhandled | Inspect or stub success, read/write failures and retry. Confirm the name remains editable and the guide matches |
 | mobile-dev | Model an offline mobile outbox with FIFO retry using the supplied Python model | A failed send loses the first item | Run `python3 -m unittest check_outbox` before and after. Record limitations around uncertain acknowledgments and devices |
+| desktop-dev | Model an atomic desktop config store with window-bounds clamping using the supplied Python model | A failed save truncates the existing config and restored bounds are not clamped to the active display | Run `python3 -m unittest check_config_store` before and after. Record limitations around real OS window managers, DPI scaling, native packaging and signing |
 | digital-marketing | Draft a zero-budget newsletter trial campaign with a measurable outcome | Subject and CTA conflict with the approved offer | Match both to 14 days. Define a trial-start event, denominator and window. Verify no fabricated baseline or launch |
 | content-writing | Prepare a short library announcement using only the memo | The draft invents randomization and overstates the outcome | Check 12 volunteers, 20 to 25 minutes, no causal claim and the Thursday invitation against the memo |
 

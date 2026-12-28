@@ -12,14 +12,16 @@ and [acceptance exercises](acceptance.md).
 - **Handoff tested** requires an interrupted phase resumed in a different CLI.
 - **Experimental** applies to behavior without the required evidence.
 
-| CLI | All four domains | Native evidence | Runtime | Cross-CLI handoff |
+| CLI | All five domains | Native evidence | Runtime | Cross-CLI handoff |
 |---|---|---|---|---|
-| Claude Code | Generated | Plugin inventory validated for all domains. GLM-5.4/GLM-5.3-flash startup and subagent routing verified on `web-dev` | Runtime tested on `web-dev` (GLM API, `glm-5.4` / `glm-5.3-flash`). Other domains and Anthropic-hosted models experimental | Experimental |
+| Claude Code | Generated | Plugin inventory validated for all domains. GLM-5.4/GLM-5.3-flash startup and subagent routing verified on `web-dev` and `desktop-dev` | Runtime tested on `web-dev` and `desktop-dev` (GLM API, `glm-5.4` / `glm-5.3-flash`). Other domains and Anthropic-hosted models experimental | Experimental |
 | Codex | Generated | Native validated for startup entry and skill paths | Runtime tested on web-dev. Adopt with self-review exercised on content-writing. Other workflows experimental | Experimental |
 | Grok Build | Generated | Experimental, executable unavailable | Experimental | Experimental |
 | Antigravity CLI | Generated | Experimental (`agy agents` returned empty output in disposable project on CLI 1.6.4) | Experimental | Experimental |
 
-The domains are web-dev, mobile-dev, digital-marketing and content-writing.
+The domains are web-dev, mobile-dev, desktop-dev, digital-marketing and content-writing.
+`desktop-dev` (added 2026-12-28) is generated for all four CLIs, native-verified
+on Claude Code and Codex, and runtime-tested on Claude Code (GLM API).
 Native checks cover the specific resources named above. They leave account
 entitlement, model substitutions and unexercised workflows unverified.
 

@@ -58,7 +58,7 @@ class GeneratorTests(unittest.TestCase):
 
     def test_all_sixteen_packs_are_self_contained_and_native_formats_parse(self):
         self.assertEqual(self.generate(), 0)
-        self.assertEqual(len(self.packs()), 16)
+        self.assertEqual(len(self.packs()), 20)
         for project in self.packs():
             pack = read(metadata(project))
             self.assertEqual(pack["account_mode"], "subscription")
@@ -179,7 +179,7 @@ class GeneratorTests(unittest.TestCase):
         self.generate(agent="backend")
         for pack, previous in before.items():
             changed = hashes(pack) != previous
-            self.assertEqual(changed, pack.parent.name in ("web-dev", "mobile-dev"))
+            self.assertEqual(changed, pack.parent.name in ("web-dev", "mobile-dev", "desktop-dev"))
 
     def test_skill_dependency_works_without_owner_in_roster(self):
         meta = self.root / "global-agents/researcher/agent.json"

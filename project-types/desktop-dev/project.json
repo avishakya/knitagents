@@ -1,0 +1,15 @@
+{
+  "name": "desktop-dev",
+  "title": "Desktop development",
+  "agents": [
+    "project-manager",
+    "researcher",
+    "architect",
+    "qa",
+    "documenter",
+    "release-manager",
+    "designer",
+    "desktop-developer",
+    "backend"
+  ]
+}

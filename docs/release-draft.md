@@ -12,8 +12,9 @@ agent-local skills, domain configurations and native CLI adapters. Generate a
 self-contained pack, copy it into a project, and use the PM to Initialize, Adopt
 or Resume with persistent development records.
 
-Included: 18 roles, 19 skills and 12 packs covering Claude Code, Codex and Grok
-Build across web/mobile development, digital marketing and content writing.
+Included: 19 roles, 20 skills and 20 packs covering Claude Code, Codex, Grok
+Build and Antigravity CLI across web/mobile/desktop development, digital marketing
+and content writing.
 The Python generator supports selective rebuilds, dry-run/check modes, ownership
 tracking and preservation of modified output. MIT licensing and attribution
 travel with copied packs. See [CHANGELOG.md](../CHANGELOG.md) for the inventory.
@@ -43,7 +44,7 @@ files. Follow the [upgrade guide](design.md#existing-projects-and-cli-switches).
 ## Alpha limitations
 
 Codex completed one local web phase with specialist QA, correction, recheck
-and documentation. Claude passed plugin inventory checks for all four domains.
+and documentation. Claude passed plugin inventory checks for all five domains.
 Review the [compatibility matrix](compatibility.md) for the scope of each native
 and workflow check. Live cross-CLI handoffs and Grok runtime remain experimental.
 Each CLI needs its own installation and account access.

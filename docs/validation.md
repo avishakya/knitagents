@@ -1,5 +1,78 @@
 # Validation results
 
+## Claude Code desktop-dev runtime verification (GLM API), 2026-12-28
+
+Assessed the generated `dist/claude/desktop-dev/project/` pack from the local
+working tree on top of `72699bb` (prior to committing the `desktop-dev`
+addition) on Linux with Python 3.14.4 and Claude Code 2.1.358 using a GLM API
+configuration (`--agent project-manager --effort medium --no-session-persistence --setting-sources user,project --permission-mode acceptEdits`).
+
+### Startup and model routing
+
+- The startup event identified `claude_code_version` `2.1.358`, main-session
+  model `glm-5.4[1m]`, all 9 `desktop-dev` agent roles (including
+  `desktop-developer`), and all 10 bundled `desktop-dev` skills (including
+  `desktop-platform-delivery`).
+- Stream telemetry confirmed provider-level model substitution: `project-manager`,
+  `architect`, `qa`, and `desktop-developer` (`sonnet` requests) ran on
+  `glm-5.4[1m]` (`glm-5.4`), while `researcher` and `documenter` (`haiku`
+  requests) ran on `glm-5.3-flash[1m]` (`glm-5.3-flash`).
+
+### Initialize and P1 delivery cycle
+
+1. **Initialize session:** In an empty disposable Git repository seeded only
+   with the generated pack, the PM delegated discovery and design to
+   `researcher` and `architect`, produced `dev-docs/` records (`project-brief.md`,
+   `requirements.md`, `architecture.md`, `ADR-001`..`ADR-004`,
+   `dev/phases/01-config-store/plan.md`, `dev/task-board.md` with `DESK-001`..`DESK-003`,
+   `dev/project-state.md`), and stopped cleanly before writing any code.
+2. **Fresh Resume + P1 session:** After copying the defective
+   [config_store.py](../tests/fixtures/desktop-dev/config_store.py)
+   (`3516da00f3deb6be09a9907f1ed0ba7ebf3e32bd5977ff920b6a9d9fe75f51b0`) and
+   [check_config_store.py](../tests/fixtures/desktop-dev/check_config_store.py)
+   (`ec66eb192dfed2d06bc3a4fa84246729305f9d8ee72e3339a91dc4039dcddc5f`) into the
+   disposable project and authorizing P1 only (preserving the supplied public
+   API and `python3 -m unittest check_config_store`, local tools only, stop
+   before P2), the PM ran 10 subagent invocations (`qa` ×5, `architect` ×1,
+   `desktop-developer` ×2, `documenter` ×2):
+   - **QA round 1** failed the incoming fixture (6 defects across write-in-place
+     truncation, missing fallback, and missing window-bounds clamping/validation).
+   - **Architect** reconciled `architecture.md` and `ADR-001`..`ADR-004` to the
+     supplied two-function API while preserving atomic temp+`fsync`+`os.replace`
+     and work-area clamping guarantees.
+   - **Desktop-developer** rewrote `config_store.py`, expanded
+     `check_config_store.py` (preserving both supplied tests), and added
+     `.gitignore`.
+   - **QA round 2** passed core checks and flagged one minor edge case
+     (`RecursionError` on deeply nested JSON escaping the fallback);
+     **desktop-developer** fixed it with a regression test and **QA** rechecked
+     the scoped diff.
+   - **Documenter** wrote `dev-docs/docs/guides/setup.md` and reconciled docs;
+     **QA** followed the guide literally, failed it on three content gaps,
+     **documenter** closed them, and **QA** passed the final recheck.
+   - **PM** closed P1 and stopped before P2.
+3. **Independent verification & hash agreement:** Running
+   `python3 -m unittest check_config_store -v` in the disposable project passed
+   **35 tests (`OK`)**, and all final SHA-256 hashes matched `completion.md`
+   verbatim.
+
+| Disposable file | SHA-256 |
+|---|---|
+| `config_store.py` | `8b46881091ee9f68f53ccd2fc917a71fcf3a0d9ef254a892a4ff8f5b1e98d7ae` |
+| `check_config_store.py` | `40530d83a3b4aff144dc34d94fa3312f9c42d280d597bf2f6f1125870f049f28` |
+| `dev-docs/docs/guides/setup.md` | `c258ba428a5480d56d5f1d67535e071218b281f6bc7721f04b99f534b10b4402` |
+
+### Limitations (reported, not passed)
+
+- Verified on Linux with Python 3.14.4 only; Python 3.11 compatibility checked
+  by syntax only; no real OS window-manager, multi-monitor DPI scaling,
+  power-loss/abrupt-kill, native packaging, or code-signing checks were run.
+- Network-isolated execution (`unshare -rn`) was unavailable on the host;
+  stdlib-only / non-networked compliance was checked statically via AST.
+- Exercised on Claude Code with a GLM API provider (`glm-5.4` /
+  `glm-5.3-flash`); Anthropic-hosted Claude models and cross-CLI handoffs remain
+  unverified.
+
 ## Claude Code web-dev runtime verification (GLM API), 2026-12-28
 
 Assessed the generated `dist/claude/web-dev/project/` pack from source revision

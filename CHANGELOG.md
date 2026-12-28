@@ -17,11 +17,11 @@ is claimed. The project name is **KnitAgents** with the tagline
   disposable acceptance fixtures and optional native validation commands.
 
 - Agent-local optional public-skill dependencies, a user-run installer helper and
-  pinned UI UX Pro Max references for designer/frontend. Normal generation stays
+  pinned UI UX Pro Max references for designer, frontend, mobile and desktop developers. Normal generation stays
   offline; public downloads preserve upstream licensing and existing native skills.
-- A maintained library of 18 roles and 19 agent-local workflow skills.
-- Twelve generated packs: Claude Code, Codex and Grok Build across web development,
-  mobile development, digital marketing and content writing.
+- A maintained library of 19 roles and 20 agent-local workflow skills.
+- Twenty generated packs: Claude Code, Codex, Grok Build and Antigravity CLI across
+  web, mobile and desktop development, digital marketing and content writing.
 - A Python standard-library generator, Unix/Windows wrappers, selective generation,
   deterministic ownership manifests and protection for modified output.
 - Shared Initialize, Adopt and Resume workflows; phase coordination; independent
