@@ -1,5 +1,87 @@
 # Validation results
 
+## Claude Code web-dev runtime verification (GLM API), 2026-12-28
+
+Assessed the generated `dist/claude/web-dev/project/` pack from source revision
+`fd45505` on Linux with Python 3.14.4 and Claude Code 2.1.358 using a GLM API
+configuration (`--agent project-manager --effort medium --no-session-persistence --setting-sources user,project --permission-mode acceptEdits`).
+This supersedes the 2026-12-23 quota-blocked Claude Code entry below while
+preserving that historical record.
+
+### Startup and model routing
+
+- The startup event identified `claude_code_version` `2.1.358`, main-session
+  model `glm-5.4[1m]`, all 9 `web-dev` agent roles, and all 10 bundled
+  `web-dev` skills.
+- Stream telemetry confirmed provider-level model substitution from the pack's
+  requested Claude aliases: `project-manager`, `architect`, `qa`, and `frontend`
+  (`sonnet`/`opus` requests) ran on `glm-5.4[1m]` (`glm-5.4`), while
+  `researcher` and `documenter` (`haiku` requests) ran on `glm-5.3-flash[1m]`
+  (`glm-5.3-flash`). The PM noted the model substitution in `project-state.md`
+  and `completion.md`.
+
+### Initialize and P1 delivery cycle
+
+1. **Initialize session:** In an empty disposable Git repository seeded only
+   with the generated pack, the PM delegated discovery and architecture to
+   `researcher` and `architect`, produced `dev-docs/` records (`project-brief.md`,
+   `requirements.md`, `architecture.md`, `ADR-001`, `ADR-002`,
+   `dev/phases/01-offline-display-name/plan.md`, `dev/task-board.md`,
+   `dev/project-state.md`), and stopped cleanly before implementation with no
+   application files created.
+2. **Fresh Resume + P1 session:** After copying the defective
+   [incoming page](../tests/fixtures/web-dev/settings.html)
+   (`fcc1c3e22c94fa02ff56de7fa932adb10d7ddeb0d38ec8ef9eafaad2289f92a9`) into the
+   disposable project and authorizing P1 only (local tools only, stop before
+   P2), the PM ran 10 subagent invocations (`qa` ×4, `frontend` ×2,
+   `documenter` ×4):
+   - **QA round 1** failed the incoming `settings.html` with 16 findings (4
+     blockers: wrong storage key/raw-string value, missing storage-availability
+     check with an uncaught throw at load, missing validation, missing Clear
+     control).
+   - **Frontend** corrected `settings.html` and added `styles.css` and
+     `settings.js`.
+   - **QA round 2** passed the core page criteria and caught one minor
+     regression (`R2-01`: focus dropped to `<body>` when a focused Clear/Save
+     button disabled itself).
+   - **Frontend** fixed `R2-01` in `settings.js`, and **documenter** authored
+     `guide.html`.
+   - **QA round 3** passed PC-1..PC-6 on the final page hashes using headless
+     Chrome 158 and headless Firefox 161 (snap, via a visible-path copy because
+     snap Firefox cannot read hidden `~/.gemini/...` paths) across `file://`
+     and loopback HTTP (`127.0.0.1:8000`), and reported two minor guide findings
+     (`R3-01`, `R3-02`).
+   - **Documenter** reconciled `guide.html`; **QA round 3b** passed PC-4/5/6
+     and flagged one minor wording defect (`R3B-01`). **Documenter** applied
+     the one-sentence fix, which the PM verified directly (and explicitly
+     labeled as PM review rather than independent QA).
+   - **Documenter** reconciled durable `dev-docs/` records (`setup.md`,
+     architecture deviations, ADR/requirement statuses, README pointers); the
+     PM closed P1 and stopped before P2.
+3. **Hash agreement:** Every final deliverable SHA-256 recorded in
+   `dev-docs/dev/phases/01-offline-display-name/completion.md` matched the
+   disposable working tree verbatim, and the scaffold repository remained clean.
+
+| Disposable file | SHA-256 |
+|---|---|
+| `settings.html` | `903ea1dae2ab3fbb7cbd8fdd1e9e77f7290d4082cad118a4209f209bbf6f36a0` |
+| `styles.css` | `b81b714e928b7eba4fab126b62e6808d608dcfea59488a519b07796a6d79c38f` |
+| `settings.js` | `9732aa597d1d3cb28c6fd6d34aa2315a08805feae3c6f7fd8a03f8f6f0de0384` |
+| `guide.html` | `b8e667f5f57fb81cff4942ae57de1af512f40ebe66d651289395c51eb5b3f29c` |
+
+### Limitations (reported, not passed)
+
+- Screen-reader speech output (Orca), headed-mode rendering, Firefox console
+  text (geckodriver limitation), real Chrome cookie-block toggle (simulated),
+  private-window discard on close, and OS-level file-manager launching were not
+  verified.
+- The final one-sentence guide edit (`R3B-01`) was verified directly by the PM
+  and labeled as PM review rather than a fifth QA round.
+- This run exercised Claude Code on a GLM API provider (`glm-5.4` /
+  `glm-5.3-flash`); Anthropic-hosted Claude models, other domains
+  (`mobile-dev`, `digital-marketing`, `content-writing`), and cross-CLI
+  handoffs remain unverified.
+
 ## GitHub Pages website verification, 2026-12-24
 
 Assessed the local working tree on Linux with Python 3.14.4 and Playwright CLI

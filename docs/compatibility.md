@@ -1,7 +1,8 @@
 # KnitAgents compatibility and verification matrix
 
-Checked 2026-12-23 on Linux with Python 3.14.4, Claude Code 2.1.332 and
-Codex CLI 0.179.0. See [validation](validation.md) and [acceptance exercises](acceptance.md).
+Checked 2026-12-28 on Linux with Python 3.14.4, Claude Code 2.1.358 (GLM API)
+and Codex CLI 0.179.0 (prior 2026-12-23 run). See [validation](validation.md)
+and [acceptance exercises](acceptance.md).
 
 - **Generated** means offline rendering and static checks passed.
 - **Native validated** requires the named tooling to identify the resources
@@ -13,7 +14,7 @@ Codex CLI 0.179.0. See [validation](validation.md) and [acceptance exercises](ac
 
 | CLI | All four domains | Native evidence | Runtime | Cross-CLI handoff |
 |---|---|---|---|---|
-| Claude Code | Generated | Plugin inventory validated for all domains. GLM-5.4 startup identified the web PM and specialist roles | Experimental, GLM quota blocked the phase | Experimental |
+| Claude Code | Generated | Plugin inventory validated for all domains. GLM-5.4/GLM-5.3-flash startup and subagent routing verified on `web-dev` | Runtime tested on `web-dev` (GLM API, `glm-5.4` / `glm-5.3-flash`). Other domains and Anthropic-hosted models experimental | Experimental |
 | Codex | Generated | Native validated for startup entry and skill paths | Runtime tested on web-dev. Adopt with self-review exercised on content-writing. Other workflows experimental | Experimental |
 | Grok Build | Generated | Experimental, executable unavailable | Experimental | Experimental |
 | Antigravity CLI | Generated | Experimental (`agy agents` returned empty output in disposable project on CLI 1.6.4) | Experimental | Experimental |
