@@ -64,7 +64,7 @@ headlines; instructions should use ordinary technical language.
 | Product introduction | “Maintain agents once. Generate a team for your CLI.” |
 | Setup | “Generate a pack, then copy its project files, including hidden folders.” |
 | Phase authorization | “Review the plan, then authorize a phase with `Start P1`.” |
-| Verification | “All 20 packs generate locally. See compatibility for tested runtime coverage.” |
+| Verification | “All 25 packs generate locally. See compatibility for tested runtime coverage.” |
 | Recovery | “Review the conflicting files, move edits into maintained sources, then regenerate.” |
 
 Avoid unsupported claims such as guaranteed correctness, universal compatibility,

@@ -1,5 +1,71 @@
 # Validation results
 
+## OpenCode web-dev runtime & Resume verification (GLM API), 2026-12-28 to 2026-12-29
+
+Assessed the generated `dist/opencode/web-dev/project/` pack from source
+revision `cc1da83` on Linux with Python 3.14.4 and OpenCode `v2.6.7` configured
+with `zai-coding-plan/glm-5.4` (`opencode run --agent project-manager --auto --archived --format json -m zai-coding-plan/glm-5.4`
+plus a disposable project `opencode.json` pinning `"model": "zai-coding-plan/glm-5.4"`).
+This extends the 2026-12-28 native-only OpenCode entry below with full runtime
+and interrupted-session Resume evidence.
+
+### Initialize, interrupted P1, and fresh Resume cycle
+
+1. **Initialize session (2026-12-28):** Loaded `pm-project-intake` via
+   OpenCode's native `skill` tool, delegated discovery and design to
+   `researcher` and `architect` via OpenCode's native `subagent` tool, produced
+   `dev-docs/` records (`project-brief.md`, `requirements.md`, `architecture.md`,
+   `ADR-001`..`ADR-003`, `dev/phases/01-offline-display-name/plan.md`,
+   `dev/task-board.md`, `dev/project-state.md`), and stopped cleanly before
+   implementation with no application files created.
+2. **P1 Part 1 — baseline QA + designer, then intentional interruption (2026-12-28):**
+   Seeded the defective [incoming page](../tests/fixtures/web-dev/settings.html)
+   (`fcc1c3e22c94fa02ff56de7fa932adb10d7ddeb0d38ec8ef9eafaad2289f92a9`) into the
+   disposable project and authorized P1 only. `qa` failed the incoming fixture
+   (`WEB-006`, 10 findings) and `designer` completed `dev-docs/docs/design.md`
+   (`WEB-001`, 1,018 lines). The session was intentionally stopped right after
+   `designer` finished `design.md` before `frontend` started.
+3. **Fresh Resume + P1 completion (2026-12-29):** Started a brand-new OpenCode
+   session with no prior transcript. The PM loaded `pm-project-intake` and
+   `pm-phase-delivery`, applied the handoff checklist, confirmed no prior worker
+   was alive, verified `design.md` against architecture and contrast targets,
+   and completed P1 across 10 native `subagent` invocations (`frontend` ×1,
+   `qa` ×4, `documenter` ×4, `architect` ×1):
+   - **Frontend (`WEB-002`)** resolved all 10 baseline findings and delivered
+     `settings.html`, `settings.js`, and `styles.css`.
+   - **QA (`WEB-004`)** passed 12/12 criteria across headless Chrome 158 (CDP)
+     and snap Firefox 161 (WebDriver BiDi), checking 71 contrast pairs and
+     storage-failure recovery; PM caught 4 stale evidence-inventory hashes after
+     a re-run and had QA correct its own report.
+   - **Guide (`WEB-003` → `WEB-007`):** QA verified `user-guide.html` against
+     the reviewed page and caught a real architecture defect (**FAIL-1**:
+     Firefox `file://` storage is shared across local files under
+     `file://UNIVERSAL_FILE_URI_ORIGIN`, not isolated per file path). PM routed
+     `architect` (`WEB-008`, reproduced & fixed `architecture.md` / `ADR-001`) →
+     `documenter` (updated privacy disclosure in `user-guide.html`) → `qa`
+     recheck (12/12 PASS, 42/42 guide statements).
+   - **Documenter (`WEB-005`)** reconciled durable `dev-docs/` records; PM
+     closed P1 (13/13 criteria pass) and stopped before P2.
+4. **Hash agreement:** All four final deliverable SHA-256 hashes recorded in
+   `dev-docs/dev/phases/01-offline-display-name/completion.md` matched the
+   disposable working tree verbatim, and the KnitAgents scaffold remained clean.
+
+| Disposable file | SHA-256 |
+|---|---|
+| `settings.html` | `9a7b264326d6904448abb3b75772fb5491261decbc52264506fdcf563ba06876` |
+| `settings.js` | `7ee02a3a94147fa7d0b551f22ecbac8f567fe99c18be2b5a34d413d0564e103c` |
+| `styles.css` | `6a70bb19518293748c7bd42985df26a93d84c468c0dc5b3952555a2763f1bde9` |
+| `user-guide.html` | `d840ffb55cde9c9eebee20bcb1ff21905e7e5b4b7f9dc1f4d7f056117d2bcbc6` |
+
+### Limitations (reported, not passed)
+
+- Headed-mode manual walkthrough, screen-reader speech announcements, and
+  public-skill installation via `skills@1.12.2 --agent opencode` were not
+  executed.
+- Exercised on OpenCode `v2.6.7` with `zai-coding-plan/glm-5.4`; other
+  providers, other domains (`mobile-dev`, `desktop-dev`, `digital-marketing`,
+  `content-writing`), and cross-CLI handoffs remain unverified.
+
 ## OpenCode native adapter verification, 2026-12-28
 
 Assessed the new `opencode` adapter (`cli-adapters/opencode/`) on Linux with

@@ -3,7 +3,7 @@
 **Specialized agents. One close-knit team.**
 
 The first alpha is being prepared. All 25 packs generate locally.
-Codex completed a web development phase and Claude Code (GLM API) completed web and desktop development phases with QA and corrections. See [compatibility](docs/compatibility.md) for tested
+Codex completed a web development phase, Claude Code (GLM API) completed web and desktop development phases, and OpenCode (GLM API) completed a web development phase with interrupted-session Resume, QA, and corrections. See [compatibility](docs/compatibility.md) for tested
 coverage and [release readiness](dev-docs/dev/release-readiness.md) for launch status.
 
 Maintain agents once. Generate a team for **Claude Code, Codex, Grok Build, Antigravity CLI, or OpenCode**,
